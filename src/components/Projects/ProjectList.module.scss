@@ -1,0 +1,127 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.section {
+  @include section-padding;
+  @include hairline-border(top);
+}
+
+.inner {
+  @include container;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $space-6;
+  padding-block: $space-8;
+  @include hairline-border(top);
+  transition:
+    border-color $transition-base,
+    padding-left $transition-base;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  &:hover {
+    border-color: $color-accent;
+    padding-left: $space-2;
+  }
+
+  @include reduced-motion {
+    transition: border-color $transition-base;
+  }
+}
+
+.index {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  color: $color-text-faint;
+  padding-top: $space-1;
+}
+
+.content {
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-4;
+  margin-bottom: $space-3;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: 600;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.links {
+  display: flex;
+  gap: $space-4;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+  @include focus-visible;
+
+  span {
+    font-size: $font-size-sm;
+    transition: transform $transition-fast;
+  }
+
+  &:hover {
+    color: $color-accent;
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @include reduced-motion {
+    span {
+      transition: none;
+    }
+  }
+}
+
+.description {
+  color: $color-text-muted;
+  line-height: $line-height-relaxed;
+  max-width: 60ch;
+  margin-bottom: $space-4;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.tag {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  padding: $space-1 $space-3;
+  border: 1px solid $color-border;
+  background: $color-bg-elevated;
+}

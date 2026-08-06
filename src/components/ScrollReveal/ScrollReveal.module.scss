@@ -1,0 +1,21 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity $transition-slow,
+    transform $transition-slow;
+
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @include reduced-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,59 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.footer {
+  @include hairline-border(top);
+  padding-block: $space-8;
+  padding-inline: $space-6;
+
+  @include respond-to(md) {
+    padding-inline: $space-8;
+  }
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.copyright {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-faint;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+  @include focus-visible;
+
+  span {
+    color: $color-accent;
+    transition: transform $transition-fast;
+  }
+
+  &:hover {
+    color: $color-text;
+
+    span {
+      transform: translateY(-2px);
+    }
+  }
+
+  @include reduced-motion {
+    span {
+      transition: none;
+    }
+  }
+}

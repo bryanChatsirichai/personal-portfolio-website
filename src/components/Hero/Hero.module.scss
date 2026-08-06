@@ -1,0 +1,119 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: $header-height;
+  @include section-padding;
+  overflow: hidden;
+}
+
+.inner {
+  @include container;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  @include mono-label;
+  margin-bottom: $space-6;
+  color: $color-accent;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: $font-size-5xl;
+  font-weight: 700;
+  letter-spacing: $letter-spacing-tight;
+  line-height: $line-height-tight;
+  margin-bottom: $space-8;
+  max-width: 14ch;
+}
+
+.namePart {
+  display: inline-block;
+}
+
+.bio {
+  font-size: $font-size-lg;
+  line-height: $line-height-relaxed;
+  color: $color-text-muted;
+  max-width: 42ch;
+  margin-bottom: $space-6;
+}
+
+.location {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  color: $color-text-faint;
+  margin-bottom: $space-10;
+
+  span {
+    color: $color-accent;
+    margin-right: $space-2;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-3 $space-6;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  transition:
+    background $transition-fast,
+    color $transition-fast,
+    border-color $transition-fast;
+  @include focus-visible;
+}
+
+.primaryCta {
+  background: $color-accent;
+  color: $color-bg;
+  font-weight: 500;
+
+  &:hover {
+    background: $color-accent-hover;
+  }
+}
+
+.secondaryCta {
+  border: 1px solid $color-border;
+  color: $color-text;
+
+  &:hover {
+    border-color: $color-text-muted;
+    background: $color-surface;
+  }
+}
+
+.gridAccent {
+  position: absolute;
+  right: -10%;
+  top: 20%;
+  width: 50%;
+  height: 60%;
+  background-image:
+    linear-gradient($color-border-subtle 1px, transparent 1px),
+    linear-gradient(90deg, $color-border-subtle 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  opacity: 0.4;
+  pointer-events: none;
+
+  @include respond-to(md) {
+    right: 5%;
+  }
+}

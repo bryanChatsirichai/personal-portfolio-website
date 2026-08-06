@@ -1,0 +1,21 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.heading {
+  margin-bottom: $space-12;
+}
+
+.label {
+  @include mono-label;
+  display: block;
+  margin-bottom: $space-3;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp($font-size-2xl, 4vw, $font-size-4xl);
+  font-weight: 600;
+  letter-spacing: $letter-spacing-tight;
+  line-height: $line-height-tight;
+  color: $color-text;
+}

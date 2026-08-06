@@ -1,0 +1,23 @@
+import styles from "./Footer.module.scss";
+
+interface FooterProps {
+  name: string;
+}
+
+export function Footer({ name }: FooterProps) {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className={styles.footer} role="contentinfo">
+      <div className={styles.inner}>
+        <p className={styles.copyright}>
+          © {year} {name}
+        </p>
+        <a href="#bio" className={styles.backToTop}>
+          Back to top
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </footer>
+  );
+}

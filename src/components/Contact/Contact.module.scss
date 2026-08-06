@@ -1,0 +1,170 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.section {
+  @include section-padding;
+  @include hairline-border(top);
+}
+
+.inner {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-12;
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-16;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.lead {
+  font-size: $font-size-lg;
+  line-height: $line-height-relaxed;
+  color: $color-text-muted;
+  max-width: 36ch;
+}
+
+.emailButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+  padding: $space-6;
+  border: 1px solid $color-border;
+  background: $color-bg-elevated;
+  text-align: left;
+  width: 100%;
+  max-width: 24rem;
+  transition:
+    border-color $transition-fast,
+    background $transition-fast;
+  @include focus-visible;
+
+  &:hover {
+    border-color: $color-accent;
+    background: $color-surface;
+  }
+}
+
+.emailLabel {
+  @include mono-label;
+}
+
+.emailValue {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.copyHint {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-faint;
+}
+
+.socials {
+  display: flex;
+  gap: $space-6;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+  @include focus-visible;
+
+  span {
+    transition: transform $transition-fast;
+  }
+
+  &:hover {
+    color: $color-accent;
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @include reduced-motion {
+    span {
+      transition: none;
+    }
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  label {
+    @include mono-label;
+  }
+
+  input,
+  textarea {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    color: $color-text;
+    background: $color-bg-elevated;
+    border: 1px solid $color-border;
+    padding: $space-3 $space-4;
+    resize: vertical;
+    transition: border-color $transition-fast;
+    @include focus-visible;
+
+    &::placeholder {
+      color: $color-text-faint;
+    }
+
+    &:hover {
+      border-color: $color-text-faint;
+    }
+
+    &:focus {
+      border-color: $color-accent;
+      outline: none;
+    }
+  }
+}
+
+.submit {
+  align-self: flex-start;
+  padding: $space-3 $space-6;
+  background: $color-accent;
+  color: $color-bg;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  transition: background $transition-fast;
+  @include focus-visible;
+
+  &:hover {
+    background: $color-accent-hover;
+  }
+}

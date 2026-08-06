@@ -1,0 +1,11 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.section {
+  @include section-padding;
+  @include hairline-border(top);
+}
+
+.inner {
+  @include container;
+}
