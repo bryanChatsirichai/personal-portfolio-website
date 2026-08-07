@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
-import revealStyles from "@/components/ScrollReveal/ScrollReveal.module.scss";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import type { ContactInfo } from "@/types/portfolio";
 import styles from "./Contact.module.scss";
 
@@ -17,6 +17,10 @@ export function Contact({ contact }: ContactProps) {
     name: "",
     email: "",
     message: "",
+  });
+  const { ref: sectionRef, inView: sectionInView } = useInViewOnce<HTMLElement>({
+    once: true,
+    threshold: 0.35,
   });
 
   const handleCopyEmail = async () => {
@@ -40,21 +44,23 @@ export function Contact({ contact }: ContactProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       className={styles.section}
       aria-labelledby="contact-heading"
     >
       <div className={styles.inner}>
-        <ScrollReveal className={revealStyles.reveal}>
+        <ScrollReveal>
           <SectionHeading
             id="contact-heading"
             label="05 — Contact"
             title="Get in touch"
+            watermark="05"
           />
         </ScrollReveal>
 
         <div className={styles.grid}>
-          <ScrollReveal className={revealStyles.reveal} delay={80}>
+          <ScrollReveal delay={80}>
             <div className={styles.info}>
               <p className={styles.lead}>
                 Open to interesting problems, collaborations, and conversations
@@ -68,35 +74,41 @@ export function Contact({ contact }: ContactProps) {
               >
                 <span className={styles.emailLabel}>Email</span>
                 <span className={styles.emailValue}>{contact.email}</span>
-                <span className={styles.copyHint}>
+                <span
+                  className={`${styles.copyHint} ${copied ? styles.copyHintCopied : ""}`}
+                >
                   {copied ? "Copied!" : "Click to copy"}
                 </span>
               </button>
 
               <div className={styles.socials}>
-                <a
-                  href={contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialLink}
-                >
-                  GitHub
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialLink}
-                >
-                  LinkedIn
-                  <span aria-hidden="true">↗</span>
-                </a>
+                <ScrollReveal className={styles.socialReveal} delay={120}>
+                  <a
+                    href={contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialLink}
+                  >
+                    GitHub
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </ScrollReveal>
+                <ScrollReveal className={styles.socialReveal} delay={180}>
+                  <a
+                    href={contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialLink}
+                  >
+                    LinkedIn
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </ScrollReveal>
               </div>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className={revealStyles.reveal} delay={160}>
+          <ScrollReveal delay={160}>
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.field}>
                 <label htmlFor="contact-name">Name</label>
@@ -142,7 +154,10 @@ export function Contact({ contact }: ContactProps) {
                 />
               </div>
 
-              <button type="submit" className={styles.submit}>
+              <button
+                type="submit"
+                className={`${styles.submit} ${sectionInView ? styles.submitReady : ""}`}
+              >
                 Send message
               </button>
             </form>

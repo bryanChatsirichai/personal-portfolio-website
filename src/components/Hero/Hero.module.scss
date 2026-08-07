@@ -7,26 +7,89 @@
   display: flex;
   align-items: center;
   padding-top: $header-height;
-  @include section-padding;
   overflow: hidden;
+  @include section-padding;
+  @include atmospheric-bg(0.08, 75%, 40%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(
+      $color-border-subtle 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 55%);
+    opacity: 0.5;
+  }
+}
+
+.gridAccent {
+  position: absolute;
+  right: -5%;
+  top: 15%;
+  width: 55%;
+  height: 70%;
+  background-image:
+    linear-gradient($color-border-subtle 1px, transparent 1px),
+    linear-gradient(90deg, $color-border-subtle 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+
+  @include respond-to(md) {
+    right: 0;
+  }
+
+  @include respond-to(lg) {
+    width: 45%;
+  }
 }
 
 .inner {
   @include container;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+
+  @include respond-to(lg) {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 420px);
+    gap: $space-12;
+    align-items: center;
+  }
+}
+
+.copy {
+  min-width: 0;
+  order: 0;
+}
+
+.portraitReveal {
+  order: 1;
+
+  @include respond-to(lg) {
+    order: 0;
+  }
 }
 
 .eyebrow {
   @include mono-label;
   margin-bottom: $space-6;
-  color: $color-accent;
+  color: $color-text-faint;
 }
 
 .name {
   font-family: $font-display;
   font-size: $font-size-5xl;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: $letter-spacing-tight;
   line-height: $line-height-tight;
   margin-bottom: $space-8;
@@ -35,6 +98,30 @@
 
 .namePart {
   display: inline-block;
+  opacity: 0;
+}
+
+.nameReveal[data-visible="true"] .namePart {
+  animation: nameReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @include reduced-motion {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+.location {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  color: $color-text-faint;
+  margin-bottom: $space-10;
+}
+
+.locationDot {
+  color: $color-accent;
+  margin-right: $space-2;
+  display: inline-block;
+  @include pulse-soft;
 }
 
 .bio {
@@ -45,29 +132,17 @@
   margin-bottom: $space-6;
 }
 
-.location {
-  font-family: $font-mono;
-  font-size: $font-size-sm;
-  color: $color-text-faint;
-  margin-bottom: $space-10;
-
-  span {
-    color: $color-accent;
-    margin-right: $space-2;
-  }
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: $space-4;
+  align-items: center;
+  gap: $space-6;
 }
 
 .primaryCta,
 .secondaryCta {
   display: inline-flex;
   align-items: center;
-  padding: $space-3 $space-6;
   font-family: $font-mono;
   font-size: $font-size-sm;
   letter-spacing: $letter-spacing-wide;
@@ -80,8 +155,9 @@
 }
 
 .primaryCta {
+  padding: $space-3 $space-6;
   background: $color-accent;
-  color: $color-bg;
+  color: $color-on-accent;
   font-weight: 500;
 
   &:hover {
@@ -90,30 +166,58 @@
 }
 
 .secondaryCta {
-  border: 1px solid $color-border;
-  color: $color-text;
+  color: $color-accent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba($color-accent, 0.4);
 
   &:hover {
-    border-color: $color-text-muted;
-    background: $color-surface;
+    text-decoration-color: $color-accent;
   }
 }
 
-.gridAccent {
-  position: absolute;
-  right: -10%;
-  top: 20%;
-  width: 50%;
-  height: 60%;
-  background-image:
-    linear-gradient($color-border-subtle 1px, transparent 1px),
-    linear-gradient(90deg, $color-border-subtle 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
-  opacity: 0.4;
-  pointer-events: none;
+.portrait {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+  background: $color-accent-dim;
+  box-shadow:
+    0 0 0 1px rgba($color-accent, 0.1),
+    0 24px 48px -12px rgba($color-accent, 0.15);
 
-  @include respond-to(md) {
-    right: 5%;
+  @include respond-to(lg) {
+    margin-inline: 0;
+    margin-left: auto;
   }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(122, 92, 62, 0.06);
+    pointer-events: none;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -$space-6;
+    z-index: -1;
+    background: radial-gradient(
+      ellipse at center,
+      rgba($color-accent, 0.12) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+}
+
+.portraitImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92);
 }

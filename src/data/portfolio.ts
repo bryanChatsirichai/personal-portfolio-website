@@ -5,6 +5,8 @@ export const portfolio: Portfolio = {
   title: "Software Engineer",
   bio: "I build reliable systems and thoughtful interfaces — from distributed backends to the pixels people interact with. Currently focused on developer tooling and performance at scale.",
   location: "San Francisco, CA",
+  portrait: "/portrait.jpg",
+  portraitAlt: "Alex Chen, software engineer",
   experiences: [
     {
       period: "2024 — Present",

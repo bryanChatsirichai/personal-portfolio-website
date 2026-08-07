@@ -5,11 +5,13 @@ import { Footer } from "@/components/Footer/Footer";
 import { Header } from "@/components/Header/Header";
 import { Hero } from "@/components/Hero/Hero";
 import { ProjectList } from "@/components/Projects/ProjectList";
+import { ScrollProgress } from "@/components/ScrollProgress/ScrollProgress";
 import { portfolio } from "@/data/portfolio";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <a href="#bio" className="skip-link">
         Skip to content
       </a>
@@ -20,6 +22,8 @@ export default function Home() {
           title={portfolio.title}
           bio={portfolio.bio}
           location={portfolio.location}
+          portrait={portfolio.portrait}
+          portraitAlt={portfolio.portraitAlt}
         />
         <Experience items={portfolio.experiences} />
         <Employment items={portfolio.employment} />

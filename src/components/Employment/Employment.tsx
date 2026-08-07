@@ -1,5 +1,4 @@
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
-import revealStyles from "@/components/ScrollReveal/ScrollReveal.module.scss";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { Timeline } from "@/components/Timeline/Timeline";
 import type { EmploymentItem } from "@/types/portfolio";
@@ -24,16 +23,17 @@ export function Employment({ items }: EmploymentProps) {
       aria-labelledby="work-heading"
     >
       <div className={styles.inner}>
-        <ScrollReveal className={revealStyles.reveal}>
+        <ScrollReveal>
           <SectionHeading
             id="work-heading"
             label="03 — Employment"
             title="Where I've worked"
+            watermark="03"
           />
         </ScrollReveal>
 
-        <ScrollReveal className={revealStyles.reveal} delay={100}>
-          <Timeline entries={entries} />
+        <ScrollReveal delay={100}>
+          <Timeline entries={entries} variant="employment" />
         </ScrollReveal>
       </div>
     </section>

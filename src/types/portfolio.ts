@@ -31,6 +31,8 @@ export interface Portfolio {
   title: string;
   bio: string;
   location: string;
+  portrait: string;
+  portraitAlt: string;
   experiences: ExperienceItem[];
   employment: EmploymentItem[];
   projects: ProjectItem[];

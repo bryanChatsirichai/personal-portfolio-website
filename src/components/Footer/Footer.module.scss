@@ -2,12 +2,13 @@
 @use "../../styles/mixins" as *;
 
 .footer {
-  @include hairline-border(top);
-  padding-block: $space-8;
+  padding-block: $space-10;
   padding-inline: $space-6;
+  padding-bottom: calc(#{$space-10} + #{$mobile-nav-bottom-space});
 
   @include respond-to(md) {
     padding-inline: $space-8;
+    padding-bottom: $space-10;
   }
 }
 
@@ -43,11 +44,13 @@
     transition: transform $transition-fast;
   }
 
-  &:hover {
-    color: $color-text;
+  @media (hover: hover) {
+    &:hover {
+      color: $color-text;
 
-    span {
-      transform: translateY(-2px);
+      span {
+        transform: translateY(-2px);
+      }
     }
   }
 

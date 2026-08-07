@@ -3,9 +3,12 @@
 
 .section {
   @include section-padding;
-  @include hairline-border(top);
+  @include section-elevated;
+  position: relative;
 }
 
 .inner {
   @include container;
+  position: relative;
+  z-index: 1;
 }

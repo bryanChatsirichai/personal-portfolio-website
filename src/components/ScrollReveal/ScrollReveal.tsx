@@ -1,14 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./ScrollReveal.module.scss";
+
+export type ScrollRevealVariant = "fadeUp" | "fadeLeft" | "scaleIn" | "fadeRight";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  variant?: ScrollRevealVariant;
 }
 
-export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealProps) {
+export function ScrollReveal({
+  children,
+  className,
+  delay = 0,
+  variant = "fadeUp",
+}: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -33,8 +42,9 @@ export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealPro
   return (
     <div
       ref={ref}
-      className={className}
+      className={`${styles.reveal} ${className ?? ""}`}
       data-visible={visible}
+      data-variant={variant}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
     >
       {children}

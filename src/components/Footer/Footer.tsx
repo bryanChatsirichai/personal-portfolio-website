@@ -1,3 +1,4 @@
+import { MobileSectionNav } from "./MobileSectionNav";
 import styles from "./Footer.module.scss";
 
 interface FooterProps {
@@ -8,7 +9,9 @@ export function Footer({ name }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer} role="contentinfo">
+    <>
+      <MobileSectionNav />
+      <footer className={styles.footer} role="contentinfo">
       <div className={styles.inner}>
         <p className={styles.copyright}>
           © {year} {name}
@@ -19,5 +22,6 @@ export function Footer({ name }: FooterProps) {
         </a>
       </div>
     </footer>
+    </>
   );
 }

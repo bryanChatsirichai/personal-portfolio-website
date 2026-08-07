@@ -1,0 +1,130 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.ambience {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+
+  @supports (animation-timeline: view()) {
+    animation: heroBlobFade linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 85%;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+@keyframes heroBlobFade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.blobOne {
+  width: 420px;
+  height: 420px;
+  top: 10%;
+  right: 5%;
+  background: radial-gradient(
+    circle,
+    rgba($color-accent, 0.18) 0%,
+    rgba($color-accent, 0.04) 70%
+  );
+  animation: driftOne 28s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.blobTwo {
+  width: 320px;
+  height: 320px;
+  bottom: 15%;
+  left: -5%;
+  background: radial-gradient(
+    circle,
+    rgba($color-bg-gradient-top, 0.9) 0%,
+    rgba($color-accent, 0.08) 60%
+  );
+  animation: driftTwo 24s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.blobThree {
+  width: 260px;
+  height: 260px;
+  top: 55%;
+  right: 25%;
+  background: radial-gradient(
+    circle,
+    rgba($color-surface, 0.95) 0%,
+    rgba($color-accent, 0.06) 65%
+  );
+  animation: driftThree 32s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes driftOne {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(-24px, 18px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(16px, -12px) scale(0.97);
+  }
+}
+
+@keyframes driftTwo {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(30px, -20px) scale(1.08);
+  }
+}
+
+@keyframes driftThree {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  40% {
+    transform: translate(-18px, 24px) scale(1.04);
+  }
+
+  80% {
+    transform: translate(12px, -16px) scale(0.96);
+  }
+}

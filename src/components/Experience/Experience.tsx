@@ -1,5 +1,4 @@
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
-import revealStyles from "@/components/ScrollReveal/ScrollReveal.module.scss";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { Timeline } from "@/components/Timeline/Timeline";
 import type { ExperienceItem } from "@/types/portfolio";
@@ -24,16 +23,17 @@ export function Experience({ items }: ExperienceProps) {
       aria-labelledby="experience-heading"
     >
       <div className={styles.inner}>
-        <ScrollReveal className={revealStyles.reveal}>
+        <ScrollReveal>
           <SectionHeading
             id="experience-heading"
             label="02 — Experience"
             title="What I've built"
+            watermark="02"
           />
         </ScrollReveal>
 
-        <ScrollReveal className={revealStyles.reveal} delay={100}>
-          <Timeline entries={entries} />
+        <ScrollReveal delay={100}>
+          <Timeline entries={entries} variant="experience" />
         </ScrollReveal>
       </div>
     </section>

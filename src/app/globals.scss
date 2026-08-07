@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: $header-height;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -23,13 +24,50 @@ body {
   font-size: $font-size-base;
   line-height: $line-height-normal;
   color: $color-text;
-  background-color: $color-bg;
+  background: linear-gradient(
+    180deg,
+    $color-bg-gradient-top 0%,
+    $color-bg 30%,
+    $color-bg-gradient-bottom 100%
+  );
   min-height: 100dvh;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &.menu-open {
+    main,
+    .skip-link,
+    .scroll-progress {
+      visibility: hidden;
+    }
+  }
+}
+
+main {
+  padding-bottom: $mobile-nav-bottom-space;
+
+  @media (min-width: $bp-md) {
+    padding-bottom: 0;
+  }
 }
 
 ::selection {
-  background-color: $color-accent;
-  color: $color-bg;
+  background-color: $color-accent-dim;
+  color: $color-text;
 }
 
 a {
@@ -62,7 +100,7 @@ img {
   z-index: $z-skip;
   padding: $space-3 $space-4;
   background: $color-accent;
-  color: $color-bg;
+  color: $color-on-accent;
   font-family: $font-mono;
   font-size: $font-size-sm;
   font-weight: 500;
@@ -71,5 +109,66 @@ img {
 
   &:focus {
     top: 0;
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes linkNudge {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes submitReadyPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba($color-accent, 0.35);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba($color-accent, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba($color-accent, 0);
+  }
+}
+
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes markerPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba($color-accent, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba($color-accent, 0);
   }
 }

@@ -3,40 +3,42 @@
 
 .section {
   @include section-padding;
-  @include hairline-border(top);
+  @include section-elevated;
+  position: relative;
+  @include atmospheric-bg(0.03, 50%, 85%);
 }
 
 .inner {
   @include container;
+  position: relative;
+  z-index: 1;
 }
 
 .list {
   display: flex;
   flex-direction: column;
+  gap: $space-10;
 }
 
 .item {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: $space-6;
-  padding-block: $space-8;
-  @include hairline-border(top);
-  transition:
-    border-color $transition-base,
-    padding-left $transition-base;
+  gap: $space-6 $space-8;
+  position: relative;
 
-  &:first-child {
-    border-top: none;
-    padding-top: 0;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -$space-4;
+    background: rgba($color-accent, 0.04);
+    opacity: 0;
+    transition: opacity $transition-base;
+    pointer-events: none;
+    z-index: -1;
   }
 
-  &:hover {
-    border-color: $color-accent;
-    padding-left: $space-2;
-  }
-
-  @include reduced-motion {
-    transition: border-color $transition-base;
+  &[data-active="true"]::before {
+    opacity: 1;
   }
 }
 
@@ -62,14 +64,14 @@
 
 .name {
   font-family: $font-display;
-  font-size: $font-size-xl;
-  font-weight: 600;
+  font-size: $font-size-2xl;
+  font-weight: 400;
   letter-spacing: $letter-spacing-tight;
 }
 
 .links {
   display: flex;
-  gap: $space-4;
+  gap: $space-6;
 }
 
 .link {
@@ -80,7 +82,7 @@
   font-size: $font-size-xs;
   letter-spacing: $letter-spacing-wide;
   text-transform: uppercase;
-  color: $color-text-muted;
+  color: $color-accent;
   transition: color $transition-fast;
   @include focus-visible;
 
@@ -89,39 +91,64 @@
     transition: transform $transition-fast;
   }
 
-  &:hover {
-    color: $color-accent;
+  @media (hover: hover) {
+    &:hover {
+      color: $color-accent-hover;
 
-    span {
-      transform: translate(2px, -2px);
+      span {
+        transform: translate(2px, -2px);
+      }
     }
   }
 
   @include reduced-motion {
     span {
       transition: none;
+      animation: none;
     }
   }
+}
+
+.item[data-active="true"] .link span {
+  @include link-nudge;
+}
+
+.item[data-active="true"] .link:hover span {
+  animation: none;
+  transform: translate(2px, -2px);
 }
 
 .description {
   color: $color-text-muted;
   line-height: $line-height-relaxed;
   max-width: 60ch;
-  margin-bottom: $space-4;
+  margin-bottom: $space-5;
 }
 
 .tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-2;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-faint;
 }
 
 .tag {
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-text-muted;
-  padding: $space-1 $space-3;
-  border: 1px solid $color-border;
-  background: $color-bg-elevated;
+  display: inline;
+  opacity: 0;
+  transition: opacity $transition-base;
+
+  &:not(:last-child)::after {
+    content: " · ";
+    color: $color-text-faint;
+  }
+}
+
+.tech[data-revealed="true"] .tag {
+  opacity: 1;
+}
+
+@include reduced-motion {
+  .tag {
+    opacity: 1;
+    transition: none;
+  }
 }

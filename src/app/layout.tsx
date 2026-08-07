@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Syne, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Literata,
+} from "next/font/google";
 import "./globals.scss";
 
-const syne = Syne({
-  variable: "--font-syne",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400"],
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
@@ -24,6 +28,7 @@ export const metadata: Metadata = {
   title: "Alex Chen — Software Engineer",
   description:
     "Portfolio of Alex Chen, a software engineer focused on platform engineering, developer tooling, and thoughtful interfaces.",
+  themeColor: "#e8e4dc",
 };
 
 export default function RootLayout({
@@ -34,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${instrumentSerif.variable} ${literata.variable} ${jetbrainsMono.variable}`}
     >
       <body>{children}</body>
     </html>

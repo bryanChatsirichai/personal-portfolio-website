@@ -14,7 +14,7 @@
 
   @include respond-to(md) {
     grid-template-columns: 9rem 1fr;
-    gap: $space-8;
+    gap: $space-10;
   }
 }
 
@@ -37,7 +37,7 @@
 .period {
   font-family: $font-mono;
   font-size: $font-size-xs;
-  color: $color-text-muted;
+  color: $color-text-faint;
   letter-spacing: $letter-spacing-wide;
   white-space: nowrap;
   padding-top: $space-1;
@@ -49,17 +49,26 @@
 
 .marker {
   flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
   background: $color-accent;
   border-radius: 50%;
+  transition: box-shadow $transition-base;
+
+  &[data-active="true"] {
+    animation: markerPulse 2.5s ease-in-out infinite;
+  }
 
   @include respond-to(md) {
     position: absolute;
-    right: -4px;
-    top: 6px;
+    right: -3px;
+    top: 7px;
     margin-top: 0;
+  }
+
+  @include reduced-motion {
+    animation: none;
   }
 }
 
@@ -73,21 +82,61 @@
     top: 18px;
     bottom: 0;
     width: 1px;
-    background: $color-border;
+    background: $color-border-subtle;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &[data-line-drawn="true"] {
+      transform: scaleY(1);
+    }
+  }
+
+  @include reduced-motion {
+    transform: scaleY(1);
+    transition: none;
   }
 }
 
 .content {
   padding-bottom: $space-12;
-  @include hairline-border(bottom);
+  opacity: 0;
+  transition:
+    opacity $transition-slow,
+    transform $transition-slow;
 
   @include respond-to(md) {
     padding-bottom: $space-16;
   }
 }
 
+.experience .item[data-revealed="true"] .content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.experience .content {
+  transform: translateX(24px);
+}
+
+.employment .item[data-revealed="true"] .content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.employment .content {
+  transform: translateX(-24px);
+}
+
+@include reduced-motion {
+  .content {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .item:last-child .content {
-  border-bottom: none;
   padding-bottom: 0;
 }
 
@@ -98,7 +147,7 @@
 .title {
   font-family: $font-display;
   font-size: $font-size-xl;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: $letter-spacing-tight;
   margin-bottom: $space-2;
 }
@@ -108,6 +157,25 @@
   font-size: $font-size-sm;
   color: $color-accent;
   margin-bottom: $space-3;
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: $color-accent;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.employment .item[data-revealed="true"] .subtitle::after {
+  transform: scaleX(1);
 }
 
 .description {
@@ -128,13 +196,41 @@
     font-size: $font-size-sm;
     color: $color-text;
     line-height: $line-height-snug;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity $transition-base,
+      transform $transition-base;
 
     &::before {
       content: "→";
       position: absolute;
       left: 0;
-      color: $color-accent;
+      color: $color-text-faint;
       font-family: $font-mono;
     }
+  }
+}
+
+.experience .item[data-revealed="true"] .highlights li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@for $i from 1 through 8 {
+  .experience .item[data-revealed="true"] .highlights li:nth-child(#{$i}) {
+    transition-delay: #{($i - 1) * 80}ms;
+  }
+}
+
+@include reduced-motion {
+  .highlights li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .employment .subtitle::after {
+    transform: scaleX(1);
   }
 }

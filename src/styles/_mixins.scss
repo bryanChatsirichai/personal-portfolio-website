@@ -59,3 +59,46 @@
     @content;
   }
 }
+
+@mixin atmospheric-bg($accent-opacity: 0.08, $at-x: 70%, $at-y: 30%) {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse 70% 50% at $at-x $at-y,
+      rgba($color-accent, $accent-opacity),
+      transparent 65%
+    );
+  }
+}
+
+@mixin section-elevated {
+  background-color: $color-bg-elevated;
+}
+
+@mixin pulse-soft {
+  animation: pulseSoft 2.5s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@mixin link-nudge {
+  animation: linkNudge 3s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@mixin submit-ready-pulse {
+  animation: submitReadyPulse 1.2s ease-out 1;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
