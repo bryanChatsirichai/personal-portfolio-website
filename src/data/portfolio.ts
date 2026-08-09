@@ -1,12 +1,12 @@
 import type { Portfolio } from "@/types/portfolio";
 
 export const portfolio: Portfolio = {
-  name: "Alex Chen",
-  title: "Software Engineer",
-  bio: "I build reliable systems and thoughtful interfaces — from distributed backends to the pixels people interact with. Currently focused on developer tooling and performance at scale.",
-  location: "San Francisco, CA",
+  name: "Bryan Chatsirichai",
+  title: "Associate Software Engineer",
+  bio: "I’m an Associate Software Engineer focused on full-stack web development.",
+  location: "Singapore",
   portrait: "/portrait.jpg",
-  portraitAlt: "Alex Chen, software engineer",
+  portraitAlt: "Bryan Chatsirichai, associate software engineer",
   experiences: [
     {
       period: "2024 — Present",

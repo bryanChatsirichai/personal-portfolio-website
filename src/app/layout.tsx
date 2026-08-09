@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Chen — Software Engineer",
+  title: "Bryan Chatsirichai — Associate Software Engineer",
   description:
-    "Portfolio of Alex Chen, a software engineer focused on platform engineering, developer tooling, and thoughtful interfaces.",
+    "Portfolio of Bryan Chatsirichai, an associate software engineer currently at Rakuten Asia Singapore",
   themeColor: "#e8e4dc",
 };
 
