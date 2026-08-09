@@ -95,8 +95,8 @@ export const portfolio: Portfolio = {
     },
   ],
   contact: {
-    email: "hello@alexchen.dev",
+    email: "bryan.chatsirichai@gmail.com",
     github: "https://github.com/bryanChatsirichai",
-    linkedin: "https://linkedin.com/in/example",
+    linkedin: "https://sg.linkedin.com/in/bryan-chatsirichai-4815211b5",
   },
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import emailjs from "@emailjs/browser";
 import { useState, type FormEvent } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
@@ -11,13 +12,18 @@ interface ContactProps {
   contact: ContactInfo;
 }
 
+const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
+const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
+const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
+const emailSubject = "Portfolio website contact me";
+
+const emptyForm = { name: "", email: "", message: "" };
+
 export function Contact({ contact }: ContactProps) {
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [isSending, setIsSending] = useState(false);
+  const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
+  const [formState, setFormState] = useState(emptyForm);
   const { ref: sectionRef, inView: sectionInView } = useInViewOnce<HTMLElement>({
     once: true,
     threshold: 0.35,
@@ -33,13 +39,30 @@ export function Contact({ contact }: ContactProps) {
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${formState.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`,
-    );
-    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+    setIsSending(true);
+    setFeedback(null);
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          subject: emailSubject,
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+        },
+        { publicKey },
+      );
+      setFormState(emptyForm);
+      setFeedback("success");
+    } catch {
+      setFeedback("error");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -118,6 +141,7 @@ export function Contact({ contact }: ContactProps) {
                   name="name"
                   required
                   autoComplete="name"
+                  disabled={isSending}
                   value={formState.name}
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, name: e.target.value }))
@@ -133,6 +157,7 @@ export function Contact({ contact }: ContactProps) {
                   name="email"
                   required
                   autoComplete="email"
+                  disabled={isSending}
                   value={formState.email}
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, email: e.target.value }))
@@ -147,6 +172,7 @@ export function Contact({ contact }: ContactProps) {
                   name="message"
                   required
                   rows={5}
+                  disabled={isSending}
                   value={formState.message}
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, message: e.target.value }))
@@ -154,11 +180,27 @@ export function Contact({ contact }: ContactProps) {
                 />
               </div>
 
+              {feedback && (
+                <p
+                  aria-live="polite"
+                  className={
+                    feedback === "success"
+                      ? styles.formFeedbackSuccess
+                      : styles.formFeedbackError
+                  }
+                >
+                  {feedback === "success"
+                    ? "Message sent. I'll get back to you soon."
+                    : "Failed to send message. Please try again."}
+                </p>
+              )}
+
               <button
                 type="submit"
+                disabled={isSending}
                 className={`${styles.submit} ${sectionInView ? styles.submitReady : ""}`}
               >
-                Send message
+                {isSending ? "Sending..." : "Send message"}
               </button>
             </form>
           </ScrollReveal>
