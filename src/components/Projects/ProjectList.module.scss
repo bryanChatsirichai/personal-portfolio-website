@@ -3,15 +3,97 @@
 
 .section {
   @include section-padding;
-  @include section-elevated;
   position: relative;
-  @include atmospheric-bg(0.03, 50%, 85%);
 }
 
 .inner {
   @include container;
   position: relative;
   z-index: 1;
+}
+
+.listWrap {
+  position: relative;
+}
+
+.listWrapMaintenance {
+  min-height: 14rem;
+}
+
+.listWrapMaintenance .list {
+  pointer-events: none;
+  user-select: none;
+  filter: blur(2px);
+  opacity: 0.45;
+}
+
+.maintenanceOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-6;
+  background: rgba($color-bg, 0.55);
+  backdrop-filter: blur(6px);
+
+  @supports not (backdrop-filter: blur(6px)) {
+    background: rgba($color-bg, 0.92);
+  }
+}
+
+.maintenanceNotice {
+  max-width: 36ch;
+  padding: $space-6 $space-8;
+  background: $color-bg-elevated;
+  border: 1px solid $color-border-subtle;
+  text-align: center;
+}
+
+.maintenanceLabel {
+  @include mono-label;
+  margin-bottom: $space-3;
+}
+
+.maintenanceMessage {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-text-muted;
+  margin-bottom: $space-5;
+}
+
+.githubIntro {
+  margin-bottom: $space-8;
+}
+
+.githubLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-accent;
+  transition: color $transition-fast;
+  @include focus-visible;
+
+  span {
+    font-size: $font-size-sm;
+    transition: transform $transition-fast;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: $color-accent-hover;
+
+      span {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
 }
 
 .list {

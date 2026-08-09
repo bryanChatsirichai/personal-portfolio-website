@@ -81,17 +81,21 @@ export function Timeline({ entries, variant = "experience" }: TimelineProps) {
               <time className={styles.period} dateTime={entry.period}>
                 {entry.period}
               </time>
-              <span
-                className={styles.marker}
-                data-active={isActive}
-                aria-hidden="true"
-              />
-              {index < entries.length - 1 && (
-                <span
-                  className={styles.line}
-                  data-line-drawn={lineDrawn}
-                  aria-hidden="true"
-                />
+              {variant !== "employment" && (
+                <>
+                  <span
+                    className={styles.marker}
+                    data-active={isActive}
+                    aria-hidden="true"
+                  />
+                  {index < entries.length - 1 && (
+                    <span
+                      className={styles.line}
+                      data-line-drawn={lineDrawn}
+                      aria-hidden="true"
+                    />
+                  )}
+                </>
               )}
             </div>
             <div className={styles.content}>

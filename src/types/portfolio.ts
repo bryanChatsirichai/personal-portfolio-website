@@ -1,10 +1,3 @@
-export interface ExperienceItem {
-  period: string;
-  title: string;
-  description: string;
-  highlights: string[];
-}
-
 export interface EmploymentItem {
   company: string;
   role: string;
@@ -16,14 +9,19 @@ export interface ProjectItem {
   name: string;
   description: string;
   tech: string[];
-  url: string;
-  repo: string;
+  url?: string;
+  repo?: string;
 }
 
 export interface ContactInfo {
   email: string;
   github: string;
   linkedin: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
 export interface Portfolio {
@@ -33,8 +31,9 @@ export interface Portfolio {
   location: string;
   portrait: string;
   portraitAlt: string;
-  experiences: ExperienceItem[];
   employment: EmploymentItem[];
   projects: ProjectItem[];
+  projectsMaintenanceNotice?: string;
+  skills: SkillGroup[];
   contact: ContactInfo;
 }

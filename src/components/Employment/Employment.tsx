@@ -26,9 +26,9 @@ export function Employment({ items }: EmploymentProps) {
         <ScrollReveal>
           <SectionHeading
             id="work-heading"
-            label="03 — Employment"
+            label="02 — Work"
             title="Where I've worked"
-            watermark="03"
+            watermark="02"
           />
         </ScrollReveal>
 
