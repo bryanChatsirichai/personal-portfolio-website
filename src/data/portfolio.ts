@@ -52,19 +52,46 @@ export const portfolio: Portfolio = {
   skills: [
     {
       category: "Languages",
-      items: ["TypeScript", "JavaScript", "Python", "Go"],
+      items: [
+        { name: "English", detail: "Native level" },
+        { name: "Chinese", detail: "Daily communication level" },
+      ],
     },
     {
-      category: "Frontend",
-      items: ["React", "Next.js", "HTML", "CSS", "SCSS"],
+      category: "Frontend development",
+      items: [
+        { name: "JavaScript", icon: "javascript" },
+        { name: "TypeScript", icon: "typescript" },
+        { name: "HTML", icon: "html5" },
+        { name: "CSS", icon: "css" },
+        { name: "Node.js", icon: "nodedotjs" },
+        { name: "React", icon: "react" },
+        { name: "Next.js", icon: "nextdotjs" },
+      ],
     },
     {
       category: "Backend",
-      items: ["Node.js", "REST APIs", "GraphQL", "PostgreSQL"],
+      items: [
+        { name: "Spring Boot", icon: "springboot" },
+        { name: "Go", icon: "go" },
+        { name: "MySQL", icon: "mysql" },
+        { name: "PostgreSQL", icon: "postgresql" },
+        { name: "Python", icon: "python" },
+        { name: "MongoDB", icon: "mongodb" },
+      ],
     },
     {
-      category: "Tools",
-      items: ["Git", "Docker", "CI/CD", "AWS"],
+      category: "Deployment",
+      items: [
+        { name: "Docker", icon: "docker" },
+        { name: "Kubernetes", icon: "kubernetes" },
+        { name: "Jenkins", icon: "jenkins" },
+        { name: "Nginx", icon: "nginx" },
+      ],
+    },
+    {
+      category: "Cloud",
+      items: [{ name: "Google Cloud", icon: "googlecloud" }],
     },
   ],
   contact: {

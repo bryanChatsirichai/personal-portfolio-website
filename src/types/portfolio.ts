@@ -19,9 +19,15 @@ export interface ContactInfo {
   linkedin: string;
 }
 
+export interface SkillItem {
+  name: string;
+  icon?: string;
+  detail?: string;
+}
+
 export interface SkillGroup {
   category: string;
-  items: string[];
+  items: SkillItem[];
 }
 
 export interface Portfolio {
