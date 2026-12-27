@@ -16,8 +16,6 @@ function repo(name, overrides = {}) {
     homepageUrl: null,
     isPrivate: false,
     owner: { login: "someone" },
-    languages: { nodes: [{ name: "TypeScript" }] },
-    repositoryTopics: { nodes: [{ topic: { name: "mcp" } }] },
     ...overrides,
   };
 }
@@ -57,8 +55,6 @@ test("toProject maps the GitHub fields", () => {
     description: null,
     url: "https://github.com/someone/one",
     homepage: null,
-    languages: ["TypeScript"],
-    topics: ["mcp"],
     readmeHash: hashReadme("hello"),
   });
 });

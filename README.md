@@ -31,7 +31,7 @@ Run these in a terminal:
 | `npm run start` | Serves the production build locally |
 | `npm run lint` | Checks the code for problems |
 | `npm test` | Tests the project sync script |
-| `npm run projects:sync` | Fetches the pinned repos from GitHub and updates the list, order, links and languages. Uses no AI. |
+| `npm run projects:sync` | Fetches the pinned repos from GitHub and updates the list, order and links. Uses no AI. |
 
 Type these in [Claude Code](https://claude.com/claude-code), with this project open:
 

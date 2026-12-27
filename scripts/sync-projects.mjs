@@ -22,12 +22,6 @@ const PINNED_QUERY = `
             homepageUrl
             isPrivate
             owner { login }
-            languages(first: 5, orderBy: { field: SIZE, direction: DESC }) {
-              nodes { name }
-            }
-            repositoryTopics(first: 5) {
-              nodes { topic { name } }
-            }
           }
         }
       }
@@ -61,8 +55,6 @@ export function toProject(node, readme) {
     description: node.description,
     url: node.url,
     homepage: normalizeHomepage(node.homepageUrl),
-    languages: node.languages.nodes.map((language) => language.name),
-    topics: node.repositoryTopics.nodes.map(({ topic }) => topic.name),
     readmeHash: hashReadme(readme),
   };
 }

@@ -8,7 +8,6 @@ export interface EmploymentItem {
 export interface ProjectItem {
   name: string;
   description: string;
-  tech: string[];
   url?: string;
   repo?: string;
   explainer: boolean;

@@ -39,8 +39,8 @@ Run `npm run projects:sync`. If it fails, report the message and stop. Never
 print `.env.local` or the token.
 
 The output lists each repo that needs work. Work on those, plus the repo named
-above if there is one. If there are none, skip to step 6: pins, order, links or
-languages may still have changed.
+above if there is one. If there are none, skip to step 6: pins, order or
+links may still have changed.
 
 ## 2. Find the real thing
 

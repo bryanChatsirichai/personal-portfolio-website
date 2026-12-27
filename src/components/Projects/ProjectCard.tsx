@@ -21,7 +21,6 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
       <div>{Explainer && <Explainer playing={inView} />}</div>
       <h3 className={styles.name}>{project.name}</h3>
       <p className={styles.description}>{project.description}</p>
-      <p className={styles.tech}>{project.tech.join(", ")}</p>
       <div className={styles.links}>
         {liveUrl && <ExternalLink href={liveUrl}>Open the site</ExternalLink>}
         {repoUrl && <ExternalLink href={repoUrl}>View the code</ExternalLink>}

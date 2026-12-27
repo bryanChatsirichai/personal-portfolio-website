@@ -62,7 +62,7 @@ Fonts loaded in [`src/app/layout.tsx`](src/app/layout.tsx) via `next/font/google
 
 | Token | Size | Typical use |
 |-------|------|-------------|
-| `$font-size-xs` | 0.75rem | Mono labels, tech tags, footer |
+| `$font-size-xs` | 0.75rem | Mono labels, footer |
 | `$font-size-sm` | 0.875rem | Nav links, timeline dates, CTAs |
 | `$font-size-base` | 1rem | Body default |
 | `$font-size-lg` | 1.125rem | Hero bio, contact lead |
@@ -189,7 +189,7 @@ Navigation config (shared): [`src/constants/navigation.ts`](src/constants/naviga
 | Surface | Elevated + subtle accent wash |
 | Heading | Watermark `"04"` |
 | Layout | Borderless cards in a sideways scroller with snap points and previous/next buttons; subgrid lines rows up across cards |
-| Cards | Lead with the visual, then name, summary, languages and links. No numbering, all-caps labels or link arrows |
+| Cards | Lead with the visual, then name, summary and links. No numbering, all-caps labels or link arrows |
 | Last card | Points to the full GitHub repository list |
 | No pinned repos | A single message linking to the GitHub repository list |
 | Explainer | Optional per-repo visual showing the project's real output in that project's own colours, the one exception to the palette rules above. Loops while the card is active; visitors can pause it or pick a step. Rests on its last step under reduced motion |

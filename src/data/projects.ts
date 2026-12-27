@@ -7,8 +7,6 @@ interface PinnedRepo {
   description: string | null;
   url: string;
   homepage: string | null;
-  languages: string[];
-  topics: string[];
 }
 
 interface ProjectNote {
@@ -29,7 +27,6 @@ export const projects: ProjectItem[] = repos.map((repo) => {
   return {
     name: repo.name,
     description: note?.summary ?? repo.description ?? "",
-    tech: [...repo.languages, ...repo.topics],
     url: repo.homepage ?? undefined,
     repo: repo.url,
     explainer: note?.explainer ?? false,
