@@ -100,7 +100,7 @@ exact repo name.
 - A sequence or cause and effect: `ExplainerFrame` with 3 or 4 steps.
 - Something worth showing with no sequence, such as a course list:
   `StillFrame` with real content.
-- Nothing real to show: no visual. Set `explainer` to false and say so.
+- Nothing real to show: no visual, and say so in the hand-over.
 
 **Composition**
 
@@ -145,8 +145,8 @@ exact repo name.
 - Third-party apps appear only by name and icon, with invented neutral content.
   Don't recreate their interfaces.
 
-Then update the repo's entry in `src/data/project-notes.json`: `summary`,
-`readmeHash` (copied from `src/data/projects.generated.json`) and `explainer`.
+Then update the repo's entry in `src/data/project-notes.json`: `summary` and
+`readmeHash` (copied from `src/data/projects.generated.json`).
 Update the hash even if nothing else changed, or the repo is listed again next
 time.
 

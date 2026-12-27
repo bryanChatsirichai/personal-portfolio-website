@@ -2,26 +2,20 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-export interface UseInViewOptions {
-  /** When true (default), inView stays true after first intersection */
+interface UseInViewOptions {
+  /** Keep `inView` true after the first time the element is seen. Default true. */
   once?: boolean;
   rootMargin?: string;
-  threshold?: number | number[];
+  threshold?: number;
 }
 
-export function useInViewOnce<T extends HTMLElement = HTMLElement>(
-  options: UseInViewOptions = {},
-): {
-  ref: RefObject<T | null>;
-  /** True while the element is intersecting (may become false when once is false) */
-  inView: boolean;
-  /** Sticky true after the element has intersected at least once */
-  hasBeenInView: boolean;
-} {
-  const { once = true, rootMargin = "0px", threshold = 0.15 } = options;
+export function useInView<T extends HTMLElement>({
+  once = true,
+  rootMargin = "0px",
+  threshold = 0,
+}: UseInViewOptions = {}): { ref: RefObject<T | null>; inView: boolean } {
   const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
-  const [hasBeenInView, setHasBeenInView] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
@@ -31,7 +25,6 @@ export function useInViewOnce<T extends HTMLElement = HTMLElement>(
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
-          setHasBeenInView(true);
           if (once) observer.unobserve(element);
         } else if (!once) {
           setInView(false);
@@ -44,5 +37,5 @@ export function useInViewOnce<T extends HTMLElement = HTMLElement>(
     return () => observer.disconnect();
   }, [once, rootMargin, threshold]);
 
-  return { ref, inView, hasBeenInView };
+  return { ref, inView };
 }

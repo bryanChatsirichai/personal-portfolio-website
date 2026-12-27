@@ -8,9 +8,9 @@ export interface EmploymentItem {
 export interface ProjectItem {
   name: string;
   description: string;
+  /** The live site, when the repo has one. */
   url?: string;
-  repo?: string;
-  explainer: boolean;
+  repo: string;
 }
 
 export interface ContactInfo {

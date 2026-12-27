@@ -1,33 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { NAV_ITEMS } from "@/constants/navigation";
 import { portfolio } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import styles from "./Header.module.scss";
 
-function MenuIcon({ open }: { open: boolean }) {
-  if (open) {
-    return (
-      <svg
-        className={styles.menuIcon}
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M4 4L16 16M16 4L4 16"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
+const MENU_ICON_PATH = "M3 6H17M3 10H17M3 14H17";
+const CLOSE_ICON_PATH = "M4 4L16 16M16 4L4 16";
 
+function MenuIcon({ open }: { open: boolean }) {
   return (
     <svg
       className={styles.menuIcon}
@@ -38,7 +21,7 @@ function MenuIcon({ open }: { open: boolean }) {
       aria-hidden="true"
     >
       <path
-        d="M3 6H17M3 10H17M3 14H17"
+        d={open ? CLOSE_ICON_PATH : MENU_ICON_PATH}
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -47,17 +30,24 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
+const subscribeToNothing = () => () => {};
+
+/** False on the server and during hydration, then true. */
+function useIsClient(): boolean {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+}
+
 export function Header() {
   const activeSection = useActiveSection();
   const navListRef = useRef<HTMLUListElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const isClient = useIsClient();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -98,13 +88,9 @@ export function Header() {
     return () => window.removeEventListener("resize", updateIndicator);
   }, [activeSection]);
 
-  const handleNavClick = () => setMenuOpen(false);
+  const closeMenu = () => setMenuOpen(false);
 
-  const toggleMenu = () => {
-    setMenuOpen((open) => !open);
-  };
-
-  const mobileNav = mounted
+  const mobileNav = isClient
     ? createPortal(
         <nav
           id="mobile-nav"
@@ -120,7 +106,7 @@ export function Header() {
                   className={`${styles.mobileNavLink} ${
                     activeSection === item.id ? styles.active : ""
                   }`}
-                  onClick={handleNavClick}
+                  onClick={closeMenu}
                   tabIndex={menuOpen ? 0 : -1}
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
@@ -143,10 +129,9 @@ export function Header() {
         className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${
           menuOpen ? styles.menuOpen : ""
         }`}
-        role="banner"
       >
         <div className={styles.inner}>
-          <a href="#bio" className={styles.logo} onClick={handleNavClick}>
+          <a href="#bio" className={styles.logo} onClick={closeMenu}>
             {portfolio.name.split(" ")[0]}
             <span className={styles.logoAccent}>.</span>
           </a>
@@ -185,7 +170,7 @@ export function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            onClick={toggleMenu}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
             <MenuIcon open={menuOpen} />
           </button>

@@ -4,7 +4,7 @@ interface SectionHeadingProps {
   id: string;
   label: string;
   title: string;
-  watermark?: string;
+  watermark: string;
 }
 
 export function SectionHeading({
@@ -15,14 +15,10 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <header className={styles.heading}>
-      {watermark ? (
-        <span className={styles.watermark} aria-hidden="true">
-          {watermark}
-        </span>
-      ) : null}
-      <span className={styles.label} id={`${id}-label`}>
-        {label}
+      <span className={styles.watermark} aria-hidden="true">
+        {watermark}
       </span>
+      <span className={styles.label}>{label}</span>
       <h2 className={styles.title} id={id}>
         {title}
       </h2>

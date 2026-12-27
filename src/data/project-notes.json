@@ -1,22 +1,18 @@
 {
   "github_agentic_pr_reviewer": {
     "summary": "An LLM reviewer for GitHub pull requests. It reviews only new changes, and a second agent double-checks each new finding before it is posted.",
-    "readmeHash": "81ea0824a6c8a5f444ee0f366b94dab051db5a03eb134db1458b2b89322060b0",
-    "explainer": true
+    "readmeHash": "81ea0824a6c8a5f444ee0f366b94dab051db5a03eb134db1458b2b89322060b0"
   },
   "chrome_sidebar_extension": {
     "summary": "A Chrome extension that opens your pinned web apps, such as Discord or ChatGPT, in a sidebar beside the page you're on.",
-    "readmeHash": "9ddff5e1afaa2d5d968aca048c4d7f2b5d0f9a882fdfd0c3d481caea112cde5c",
-    "explainer": true
+    "readmeHash": "9ddff5e1afaa2d5d968aca048c4d7f2b5d0f9a882fdfd0c3d481caea112cde5c"
   },
   "Mcp_Browser_Automation": {
     "summary": "Lets an AI agent work in the Chrome or Edge browser you already use, through the Model Context Protocol.",
-    "readmeHash": "3780119ce73df01a4c62667ee6b387880d687da1eeadf5a1c2f3dec2feb79f57",
-    "explainer": true
+    "readmeHash": "3780119ce73df01a4c62667ee6b387880d687da1eeadf5a1c2f3dec2feb79f57"
   },
   "My_NTU_Univerity_Projects_Hub": {
     "summary": "Coursework, group projects and final-year work from Nanyang Technological University, with one folder per project.",
-    "readmeHash": "1ac5ad68ce875e49868e35e25b9b9c95bdbba560e2d1f614232024179085c757",
-    "explainer": true
+    "readmeHash": "1ac5ad68ce875e49868e35e25b9b9c95bdbba560e2d1f614232024179085c757"
   }
 }

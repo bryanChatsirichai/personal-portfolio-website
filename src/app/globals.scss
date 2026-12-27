@@ -150,14 +150,3 @@ img {
     transform: translateY(0);
   }
 }
-
-@keyframes markerPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba($color-accent, 0.4);
-  }
-
-  50% {
-    box-shadow: 0 0 0 6px rgba($color-accent, 0);
-  }
-}

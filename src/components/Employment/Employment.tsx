@@ -9,13 +9,6 @@ interface EmploymentProps {
 }
 
 export function Employment({ items }: EmploymentProps) {
-  const entries = items.map((item) => ({
-    period: item.period,
-    title: item.company,
-    subtitle: item.role,
-    description: item.summary,
-  }));
-
   return (
     <section
       id="work"
@@ -33,7 +26,7 @@ export function Employment({ items }: EmploymentProps) {
         </ScrollReveal>
 
         <ScrollReveal delay={100}>
-          <Timeline entries={entries} variant="employment" />
+          <Timeline items={items} />
         </ScrollReveal>
       </div>
     </section>

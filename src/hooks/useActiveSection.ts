@@ -1,28 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const SECTION_IDS = ["bio", "work", "projects", "skills", "contact"] as const;
-
-export type SectionId = (typeof SECTION_IDS)[number];
+import { NAV_ITEMS, type SectionId } from "@/constants/navigation";
 
 export function useActiveSection(): SectionId {
   const [activeSection, setActiveSection] = useState<SectionId>("bio");
 
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      Boolean,
-    ) as HTMLElement[];
-
-    if (sections.length === 0) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-        if (visible.length > 0 && visible[0].target.id) {
+        if (visible.length > 0) {
           setActiveSection(visible[0].target.id as SectionId);
         }
       },
@@ -32,12 +23,12 @@ export function useActiveSection(): SectionId {
       },
     );
 
-    sections.forEach((section) => observer.observe(section));
-
+    for (const { id } of NAV_ITEMS) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
     return () => observer.disconnect();
   }, []);
 
   return activeSection;
 }
-
-export { SECTION_IDS };

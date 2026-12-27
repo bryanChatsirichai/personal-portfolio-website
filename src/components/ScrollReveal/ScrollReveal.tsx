@@ -1,51 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { useInView } from "@/hooks/useInView";
 import styles from "./ScrollReveal.module.scss";
 
-export type ScrollRevealVariant = "fadeUp" | "fadeLeft" | "scaleIn" | "fadeRight";
-
 interface ScrollRevealProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  /** Milliseconds to wait before the entrance starts. */
   delay?: number;
-  variant?: ScrollRevealVariant;
 }
 
 export function ScrollReveal({
   children,
-  className,
+  className = "",
   delay = 0,
-  variant = "fadeUp",
 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(element);
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, inView } = useInView<HTMLDivElement>({
+    rootMargin: "0px 0px -40px 0px",
+    threshold: 0.15,
+  });
 
   return (
     <div
       ref={ref}
-      className={`${styles.reveal} ${className ?? ""}`}
-      data-visible={visible}
-      data-variant={variant}
-      style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
+      className={`${styles.reveal} ${className}`}
+      data-visible={inView}
+      style={{ transitionDelay: inView ? `${delay}ms` : "0ms" }}
     >
       {children}
     </div>

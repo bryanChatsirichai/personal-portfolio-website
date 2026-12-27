@@ -17,14 +17,13 @@ export function ProjectList({
   maintenanceNotice,
   githubUrl,
 }: ProjectListProps) {
-  const notice = maintenanceNotice?.trim();
   const allReposUrl = `${githubUrl}?tab=repositories`;
 
   let content;
-  if (notice) {
+  if (maintenanceNotice) {
     content = (
       <div className={styles.message} role="status">
-        <p className={styles.messageText}>{notice}</p>
+        <p className={styles.messageText}>{maintenanceNotice}</p>
         <ExternalLink href={githubUrl}>View my GitHub</ExternalLink>
       </div>
     );

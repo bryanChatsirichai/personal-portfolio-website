@@ -3,30 +3,14 @@
 
 .reveal {
   opacity: 0;
+  transform: translateY(24px);
   transition:
     opacity $transition-slow,
     transform $transition-slow;
 
-  &[data-variant="fadeUp"],
-  &:not([data-variant]) {
-    transform: translateY(24px);
-  }
-
-  &[data-variant="fadeLeft"] {
-    transform: translateX(-24px);
-  }
-
-  &[data-variant="fadeRight"] {
-    transform: translateX(24px);
-  }
-
-  &[data-variant="scaleIn"] {
-    transform: scale(0.85);
-  }
-
   &[data-visible="true"] {
     opacity: 1;
-    transform: translate(0, 0) scale(1);
+    transform: none;
   }
 
   @include reduced-motion {

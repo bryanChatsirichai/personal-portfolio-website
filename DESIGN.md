@@ -2,7 +2,7 @@
 
 Reference document for future design iterations, refactors, or agent-assisted work on this codebase.
 
-**Last updated:** August 2026  
+**Last updated:** December 2026  
 **Stack:** Next.js 16 (App Router) · React 19 · SCSS Modules · No animation libraries
 
 ---
@@ -11,7 +11,7 @@ Reference document for future design iterations, refactors, or agent-assisted wo
 
 **Warm editorial minimalism** — a single-page scroll portfolio that reads like a print editorial piece translated to the web. The aesthetic is content-first: serif typography, stone-beige neutrals, a single brown accent, and restrained motion that clarifies narrative rather than decorating.
 
-The site previously used a dark theme with neon-lime accent and heavy borders/cards. It was refactored to the current light editorial direction: borderless layout, flat surfaces, accent used functionally (links, CTAs, active states), and atmospheric depth via gradients, grain, and section rhythm instead of card chrome.
+The layout is borderless with flat surfaces. The accent is used functionally (links, CTAs, active states), and depth comes from gradients, grain, and section rhythm instead of card chrome.
 
 ### Design principles (when extending)
 
@@ -32,14 +32,14 @@ All tokens live in [`src/styles/_variables.scss`](src/styles/_variables.scss).
 | `$color-bg` | `#e8e4dc` | Base page background (stone) |
 | `$color-bg-gradient-top` | `#ede9e1` | Body gradient start |
 | `$color-bg-gradient-bottom` | `#e3dfd7` | Body gradient end |
-| `$color-bg-elevated` | `#f3f0eb` | Alternating section surfaces (Experience, Projects) |
+| `$color-bg-elevated` | `#f3f0eb` | Alternating section surfaces (Work, Skills) |
 | `$color-surface` | `#eeeae3` | Contact form panel |
 | `$color-border` | `#d9d4cb` | Form underlines, structural lines |
-| `$color-border-subtle` | `#e3ded6` | Grid accents, timeline rail |
+| `$color-border-subtle` | `#e3ded6` | Grid accents, skill chips |
 | `$color-text` | `#1c1b18` | Primary text |
 | `$color-text-muted` | `#6b6661` | Body copy, labels |
 | `$color-text-faint` | `#9c9893` | Eyebrows, metadata, index numbers |
-| `$color-accent` | `#7a5c3e` | Links, CTAs, active nav, timeline markers |
+| `$color-accent` | `#7a5c3e` | Links, CTAs, active nav, job roles |
 | `$color-accent-dim` | `rgba(122, 92, 62, 0.1)` | Selection highlight, portrait placeholder |
 | `$color-accent-hover` | `#956f4a` | Hover on accent elements |
 | `$color-on-accent` | `#ffffff` | Text on solid accent buttons |
@@ -67,8 +67,8 @@ Fonts loaded in [`src/app/layout.tsx`](src/app/layout.tsx) via `next/font/google
 | `$font-size-base` | 1rem | Body default |
 | `$font-size-lg` | 1.125rem | Hero bio, contact lead |
 | `$font-size-xl` | 1.25rem | Timeline titles |
-| `$font-size-2xl` | 1.5rem | Project names |
-| `$font-size-3xl` | 2rem | Mobile nav links |
+| `$font-size-2xl` | 1.5rem | Project names (mobile) |
+| `$font-size-3xl` | 2rem | Mobile nav links, project names (`sm+`) |
 | `$font-size-4xl` | 2.75rem | Section headings (upper bound) |
 | `$font-size-5xl` | `clamp(2.5rem, 6vw, 4.5rem)` | Hero name |
 
@@ -78,7 +78,7 @@ Fonts loaded in [`src/app/layout.tsx`](src/app/layout.tsx) via `next/font/google
 mono uppercase label  →  serif heading  →  muted body
 ```
 
-Example: `"02 — Experience"` → `"What I've built"` → timeline description.
+Example: `"02 — Work"` → `"Where I've worked"` → job description.
 
 The `@mixin mono-label` in [`src/styles/_mixins.scss`](src/styles/_mixins.scss) standardizes eyebrow/label styling.
 
@@ -110,7 +110,6 @@ Mobile-first: base styles target mobile; `md+` shows desktop header nav, `lg+` e
 | Token | Value | Element |
 |-------|-------|---------|
 | `$z-header` | 100 | Fixed header, floating dock |
-| `$z-overlay` | 200 | (reserved) |
 | `$z-menu` | 250 | Mobile menu overlay (portaled to body) |
 | `$z-menu + 1` | 251 | Header bar when menu open |
 | `$z-skip` | 300 | Skip link |
@@ -127,9 +126,9 @@ Skip link
 Header (fixed)
 main
   Hero          #bio
-  Experience    #experience
   Employment    #work
   ProjectList   #projects
+  Skills        #skills
   Contact       #contact
 Footer
   MobileSectionNav (fixed floating dock, mobile only)
@@ -158,27 +157,17 @@ Navigation config (shared): [`src/constants/navigation.ts`](src/constants/naviga
 
 **Files:** `src/components/Hero/`, `src/components/BackgroundAmbience/`
 
-### Experience (`#experience`)
-
-**Story:** Growth and achievements over time.
-
-| Element | Treatment |
-|---------|-----------|
-| Surface | `$color-bg-elevated` |
-| Heading | Watermark number `"02"` behind title |
-| Timeline | `variant="experience"` — content slides from right, line draws down, marker pulses when active, highlight bullets cascade in |
-
-**Files:** `src/components/Experience/`, `src/components/Timeline/`
-
 ### Employment (`#work`)
 
 **Story:** Career milestones and roles.
 
 | Element | Treatment |
 |---------|-----------|
-| Surface | Base gradient (not elevated) |
-| Heading | Watermark `"03"` |
-| Timeline | `variant="employment"` — content slides from left, role subtitle gets underline draw-on-reveal |
+| Surface | `$color-bg-elevated` |
+| Heading | Watermark `"02"` |
+| Timeline | Content slides from left, role gets an underline that draws on reveal |
+
+**Files:** `src/components/Employment/`, `src/components/Timeline/`
 
 ### Projects (`#projects`)
 
@@ -186,8 +175,8 @@ Navigation config (shared): [`src/constants/navigation.ts`](src/constants/naviga
 
 | Element | Treatment |
 |---------|-----------|
-| Surface | Elevated + subtle accent wash |
-| Heading | Watermark `"04"` |
+| Surface | Base gradient (not elevated) |
+| Heading | Watermark `"03"` |
 | Layout | Borderless cards in a sideways scroller with snap points and previous/next buttons; subgrid lines rows up across cards |
 | Cards | Lead with the visual, then name, summary and links. No numbering, all-caps labels or link arrows |
 | Last card | Points to the full GitHub repository list |
@@ -197,6 +186,19 @@ Navigation config (shared): [`src/constants/navigation.ts`](src/constants/naviga
 **Files:** `src/components/Projects/ProjectList.tsx`, `ProjectScroller.tsx` and `ProjectCard.tsx` (client components), `explainers/`
 
 Cards come from the pinned GitHub repos, except this website's own repo, which the sync script always skips. Run `/refresh-projects` in Claude Code to update them; nothing syncs on the deployed site.
+
+### Skills (`#skills`)
+
+**Story:** Tools at a glance.
+
+| Element | Treatment |
+|---------|-----------|
+| Surface | `$color-bg-elevated` |
+| Heading | Watermark `"04"` |
+| Groups | Two columns at `md+`, each a label over its items |
+| Items | Pill chips with icons from the Simple Icons CDN; spoken languages use a name and level instead |
+
+**Files:** `src/components/Skills/`
 
 ### Contact (`#contact`)
 
@@ -222,7 +224,7 @@ Global layers (bottom to top):
 1. **Body gradient** — vertical warm shift (`globals.scss`)
 2. **Noise grain** — fixed SVG fractal noise at 7% opacity (`body::before`)
 3. **Section surfaces** — alternating elevated backgrounds
-4. **Section washes** — `@mixin atmospheric-bg` on Hero, Projects
+4. **Section wash** — `@mixin atmospheric-bg` on Hero
 5. **Hero decorations** — grid accent, dot matrix, `BackgroundAmbience` blobs
 6. **Section watermarks** — oversized faint mono numbers in `SectionHeading`
 
@@ -240,19 +242,19 @@ No Framer Motion, Lottie, or GSAP. All motion is CSS + small React hooks.
 
 | Primitive | File | Purpose |
 |-----------|------|---------|
-| `ScrollReveal` | `src/components/ScrollReveal/` | One-shot entrance on scroll; variants: `fadeUp`, `fadeLeft`, `fadeRight`, `scaleIn` |
-| `useInViewOnce` | `src/hooks/useInViewOnce.ts` | IntersectionObserver; returns `{ ref, inView, hasBeenInView }`. **`hasBeenInView` is sticky** — use for reveals that must not reset |
+| `ScrollReveal` | `src/components/ScrollReveal/` | One-shot fade-up entrance on scroll |
+| `useInView` | `src/hooks/useInView.ts` | IntersectionObserver; returns `{ ref, inView }`. **`inView` stays true after the first time** unless `once: false` is passed |
 | `useActiveSection` | `src/hooks/useActiveSection.ts` | Tracks which `#section` is in viewport center for nav highlighting |
 | `useScrollProgress` | `src/hooks/useScrollProgress.ts` | Drives fixed left-edge scroll progress bar |
 
 ### Animation mixins (`_mixins.scss`)
 
-- `pulse-soft` — location dot, timeline markers
+- `pulse-soft` — location dot
 - `submit-ready-pulse` — contact submit button one-shot
 
 ### Global keyframes (`globals.scss`)
 
-`pulseSoft`, `submitReadyPulse`, `nameReveal`, `markerPulse`
+`pulseSoft`, `submitReadyPulse`, `nameReveal`
 
 ### Reduced motion
 
@@ -268,7 +270,7 @@ Always wrap looping/triggered animations:
 
 ### Sticky reveal rule (critical)
 
-Timeline items and similar entrance states use **`hasBeenInView` or a only-grow Set** — never toggle visibility off when scrolling away. Live indicators (marker pulse) may follow scroll; one-time reveals must persist.
+Entrance states use **`useInView` with its default `once: true`** — never toggle visibility off when scrolling away. Only live behaviour, such as playing a project animation, may use `once: false`.
 
 ---
 
@@ -315,13 +317,16 @@ src/
 │   ├── _variables.scss     # Design tokens (source of truth)
 │   └── _mixins.scss        # Layout, a11y, animation mixins
 ├── constants/
-│   └── navigation.ts       # NAV_ITEMS shared by Header + MobileSectionNav
+│   └── navigation.ts       # NAV_ITEMS: section ids and labels, shared by both navs
 ├── hooks/
 │   ├── useActiveSection.ts
-│   ├── useInViewOnce.ts
+│   ├── useInView.ts
 │   └── useScrollProgress.ts
 ├── data/
-│   └── portfolio.ts        # All content (edit here for copy changes)
+│   ├── portfolio.ts        # Bio, work, skills, contact (edit here for copy changes)
+│   ├── projects.ts         # Merges the two project JSON files
+│   ├── project-notes.json
+│   └── projects.generated.json
 ├── types/
 │   └── portfolio.ts
 └── components/
@@ -330,10 +335,10 @@ src/
     ├── BackgroundAmbience/ # Hero mesh blobs
     ├── SectionHeading/     # Label + title + optional watermark
     ├── ScrollReveal/       # Entrance animation wrapper
-    ├── Timeline/           # Shared by Experience + Employment (client)
-    ├── Experience/
+    ├── Timeline/           # Job list with reveal on scroll (client)
     ├── Employment/
     ├── Projects/           # ProjectList (server), scroller and cards (client)
+    ├── Skills/
     ├── Contact/            # Client — form + copy email
     ├── ScrollProgress/     # Fixed left progress bar
     └── Footer/             # Copyright + MobileSectionNav
@@ -364,29 +369,30 @@ src/
 - Mobile menu `aria-hidden` when closed; link `tabIndex={-1}` when closed
 - `prefers-reduced-motion` honored globally
 - `scroll-padding-top: $header-height` for anchor links under fixed header
-- Theme color: `#e8e4dc` (in metadata — note Next.js 16 prefers `viewport` export)
+- Theme color: `#e8e4dc` (`viewport` export in `layout.tsx`)
 
 ---
 
 ## Content Model
 
-Edit [`src/data/portfolio.ts`](src/data/portfolio.ts) for all copy. Structure:
+Edit [`src/data/portfolio.ts`](src/data/portfolio.ts) for all copy except projects. Structure:
 
 ```typescript
 Portfolio {
   name, title, bio, location, portrait, portraitAlt
-  experiences[]   // period, title, description, highlights[]
-  employment[]  // period, company, role, summary
-  contact       // email, github, linkedin
+  employment[]                // company, role, period, summary
+  projectsMaintenanceNotice   // empty, or a message shown instead of the projects
+  skills[]                    // category, items[] of name plus icon or detail
+  contact                     // email, github, linkedin
 }
 ```
 
 Projects are separate, merged in [`src/data/projects.ts`](src/data/projects.ts):
 
 - `projects.generated.json`: repo facts from GitHub, written by `npm run projects:sync`. Do not edit by hand.
-- `project-notes.json`: summary, README hash and explainer flag per repo, written by `/refresh-projects`.
+- `project-notes.json`: summary and README hash per repo, written by `/refresh-projects`.
 
-Section heading labels hardcode index numbers (`"02 — Experience"`) — keep in sync with `NAV_ITEMS` order if sections are reordered.
+Section heading labels hardcode index numbers (`"02 — Work"`) — keep in sync with `NAV_ITEMS` order if sections are reordered.
 
 ---
 
@@ -395,9 +401,8 @@ Section heading labels hardcode index numbers (`"02 — Experience"`) — keep i
 1. **Node 24** is required (`engines` in `package.json`, which Vercel also follows).
 2. **Mobile menu must use portal** — nesting overlay inside header caused page content to stack above it.
 3. **`body > * { z-index: 1 }`** in globals affects all direct body children including portaled menu — menu relies on explicit higher z-index class.
-4. **`useInViewOnce` with `once: false`** — use `hasBeenInView` for sticky state, `inView` for transient active indicators.
-5. **CSS Modules** — global selectors need `:global()` (e.g. `:global(body.menu-open)` in MobileSectionNav).
-6. **Tests cover only the sync script** (`npm test`) — verify UI with `npm run build` and manual mobile/desktop check.
+4. **CSS Modules** — global selectors need `:global()` (e.g. `:global(body.menu-open)` in MobileSectionNav).
+5. **Tests cover only the sync script** (`npm test`) — verify UI with `npm run build` and manual mobile/desktop check.
 
 ---
 
@@ -414,16 +419,3 @@ When changing design:
 - [ ] Run `npm run build` with Node 24
 - [ ] Keep `NAV_ITEMS`, section `id`s, and heading labels in sync
 
----
-
-## Related Files (quick reference)
-
-| Concern | File |
-|---------|------|
-| Colors, spacing, breakpoints | `src/styles/_variables.scss` |
-| Mixins | `src/styles/_mixins.scss` |
-| Global reset, grain, keyframes | `src/app/globals.scss` |
-| Fonts | `src/app/layout.tsx` |
-| Page composition | `src/app/page.tsx` |
-| Content | `src/data/portfolio.ts` |
-| Nav config | `src/constants/navigation.ts` |

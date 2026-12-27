@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Instrument_Serif,
   JetBrains_Mono,
@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   title: "Bryan Chatsirichai — Associate Software Engineer",
   description:
     "Portfolio of Bryan Chatsirichai, an associate software engineer currently at Rakuten Asia Singapore",
+};
+
+export const viewport: Viewport = {
   themeColor: "#e8e4dc",
 };
 

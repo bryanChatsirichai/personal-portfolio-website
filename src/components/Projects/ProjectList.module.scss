@@ -26,12 +26,10 @@
 .control {
   width: 2.75rem;
   height: 2.75rem;
-  border: 0;
   background: $color-bg-elevated;
   font-family: $font-mono;
   font-size: $font-size-base;
   color: $color-accent;
-  cursor: pointer;
   transition: color $transition-fast;
   @include focus-visible;
 
@@ -74,7 +72,6 @@
   grid-auto-columns: min(88%, 30rem);
   grid-template-rows: repeat(4, auto);
   gap: $space-2 $space-10;
-  list-style: none;
 }
 
 .card,

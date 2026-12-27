@@ -12,7 +12,6 @@ interface PinnedRepo {
 interface ProjectNote {
   summary: string;
   readmeHash: string | null;
-  explainer: boolean;
 }
 
 // Typed explicitly because an empty JSON list is inferred as never[], which
@@ -29,6 +28,5 @@ export const projects: ProjectItem[] = repos.map((repo) => {
     description: note?.summary ?? repo.description ?? "",
     url: repo.homepage ?? undefined,
     repo: repo.url,
-    explainer: note?.explainer ?? false,
   };
 });

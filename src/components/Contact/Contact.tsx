@@ -1,10 +1,10 @@
 "use client";
 
 import emailjs from "@emailjs/browser";
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
-import { useInViewOnce } from "@/hooks/useInViewOnce";
+import { useInView } from "@/hooks/useInView";
 import type { ContactInfo } from "@/types/portfolio";
 import styles from "./Contact.module.scss";
 
@@ -24,8 +24,7 @@ export function Contact({ contact }: ContactProps) {
   const [isSending, setIsSending] = useState(false);
   const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
   const [formState, setFormState] = useState(emptyForm);
-  const { ref: sectionRef, inView: sectionInView } = useInViewOnce<HTMLElement>({
-    once: true,
+  const { ref: sectionRef, inView: sectionInView } = useInView<HTMLElement>({
     threshold: 0.35,
   });
 
@@ -39,6 +38,13 @@ export function Contact({ contact }: ContactProps) {
     }
   };
 
+  const updateField = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = event.target;
+    setFormState((current) => ({ ...current, [name]: value }));
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSending(true);
@@ -50,9 +56,7 @@ export function Contact({ contact }: ContactProps) {
         templateId,
         {
           subject: emailSubject,
-          name: formState.name,
-          email: formState.email,
-          message: formState.message,
+          ...formState,
         },
         { publicKey },
       );
@@ -143,9 +147,7 @@ export function Contact({ contact }: ContactProps) {
                   autoComplete="name"
                   disabled={isSending}
                   value={formState.name}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, name: e.target.value }))
-                  }
+                  onChange={updateField}
                 />
               </div>
 
@@ -159,9 +161,7 @@ export function Contact({ contact }: ContactProps) {
                   autoComplete="email"
                   disabled={isSending}
                   value={formState.email}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, email: e.target.value }))
-                  }
+                  onChange={updateField}
                 />
               </div>
 
@@ -174,9 +174,7 @@ export function Contact({ contact }: ContactProps) {
                   rows={5}
                   disabled={isSending}
                   value={formState.message}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, message: e.target.value }))
-                  }
+                  onChange={updateField}
                 />
               </div>
 

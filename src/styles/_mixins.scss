@@ -1,22 +1,16 @@
+@use "sass:map";
 @use "variables" as *;
 
-@mixin respond-to($breakpoint) {
-  @if $breakpoint == sm {
-    @media (min-width: $bp-sm) {
-      @content;
-    }
-  } @else if $breakpoint == md {
-    @media (min-width: $bp-md) {
-      @content;
-    }
-  } @else if $breakpoint == lg {
-    @media (min-width: $bp-lg) {
-      @content;
-    }
-  } @else if $breakpoint == xl {
-    @media (min-width: $bp-xl) {
-      @content;
-    }
+$breakpoints: (
+  "sm": $bp-sm,
+  "md": $bp-md,
+  "lg": $bp-lg,
+  "xl": $bp-xl,
+);
+
+@mixin respond-to($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
   }
 }
 
@@ -48,10 +42,6 @@
   letter-spacing: $letter-spacing-wide;
   text-transform: uppercase;
   color: $color-text-muted;
-}
-
-@mixin hairline-border($side: bottom) {
-  border-#{$side}: 1px solid $color-border;
 }
 
 @mixin reduced-motion {

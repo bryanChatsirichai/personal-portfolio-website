@@ -24,6 +24,7 @@ function SkillChip({ item }: { item: SkillItem }) {
   return (
     <li className={styles.item}>
       {item.icon && (
+        // eslint-disable-next-line @next/next/no-img-element -- small SVGs from a CDN gain nothing from next/image
         <img
           src={skillIconUrl(item.icon)}
           alt=""
