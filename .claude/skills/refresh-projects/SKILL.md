@@ -125,8 +125,9 @@ exact repo name.
 
 - Move something only to show sequence, cause, a change of state or where a
   thing came from. If you can't name the meaning, don't move it.
-- CSS transitions only, no packages and no endless loops. The frame plays once
-  and rests on the last step, so that step must be a complete picture.
+- CSS transitions only, no packages. The frame loops through the steps while the
+  card is in view, so the change from the last step back to the first must look
+  clean. The last step is also the still picture, so it must be complete.
 - Change one thing per step. Turn off movement under `reduced-motion`.
 
 **Avoid the generated look**

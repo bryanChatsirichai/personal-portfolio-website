@@ -192,7 +192,7 @@ Navigation config (shared): [`src/constants/navigation.ts`](src/constants/naviga
 | Cards | Lead with the visual, then name, summary, languages and links. No numbering, all-caps labels or link arrows |
 | Last card | Points to the full GitHub repository list |
 | No pinned repos | A single message linking to the GitHub repository list |
-| Explainer | Optional per-repo visual showing the project's real output in that project's own colours, the one exception to the palette rules above. Plays once while the card is active, then rests; visitors can pick a step or replay. Rests on its last step under reduced motion |
+| Explainer | Optional per-repo visual showing the project's real output in that project's own colours, the one exception to the palette rules above. Loops while the card is active; visitors can pause it or pick a step. Rests on its last step under reduced motion |
 
 **Files:** `src/components/Projects/ProjectList.tsx`, `ProjectScroller.tsx` and `ProjectCard.tsx` (client components), `explainers/`
 

@@ -13,9 +13,9 @@ interface ExplainerFrameProps {
   steps: string[];
   playing: boolean;
   /**
-   * Decorative drawing, styled through the frame's `data-step` attribute. It
-   * rests on the last step (always, under reduced motion), so that step must
-   * be a complete picture.
+   * Decorative drawing, styled through the frame's `data-step` attribute. The
+   * last step shows before the first play, and always under reduced motion, so
+   * it must be a complete picture.
    */
   children: ReactNode;
 }
@@ -29,36 +29,22 @@ export function ExplainerFrame({
   const [position, setPosition] = useState(0);
   const [paused, setPaused] = useState(false);
   const step = position === 0 ? steps.length - 1 : position - 1;
-  const finished = position === steps.length;
 
   useEffect(() => {
-    if (!playing || paused || finished) return;
+    if (!playing || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = setTimeout(
-      () => setPosition(position + 1),
+      () => setPosition(position === steps.length ? 1 : position + 1),
       position === 0 ? LEAD_IN_MS : STEP_MS,
     );
     return () => clearTimeout(timer);
-  }, [playing, paused, finished, position]);
+  }, [playing, paused, position, steps.length]);
 
   const showStep = (index: number) => {
     setPosition(index + 1);
     setPaused(true);
   };
-
-  const togglePlay = () => {
-    if (finished) {
-      setPosition(1);
-      setPaused(false);
-    } else {
-      setPaused(!paused);
-    }
-  };
-
-  let playLabel = "Pause";
-  if (finished) playLabel = "Play again";
-  else if (paused) playLabel = "Play";
 
   return (
     <div data-step={step}>
@@ -87,8 +73,12 @@ export function ExplainerFrame({
             onClick={() => showStep(index)}
           />
         ))}
-        <button type="button" className={styles.playButton} onClick={togglePlay}>
-          {playLabel}
+        <button
+          type="button"
+          className={styles.playButton}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? "Play" : "Pause"}
         </button>
       </div>
     </div>
