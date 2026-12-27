@@ -37,18 +37,8 @@ export const portfolio: Portfolio = {
         "Assisted in the development and features of AIA Singapore's internal tools."
     },
   ],
-  projects: [
-    {
-      name: "my-project",
-      description: "Something I built.",
-      tech: ["TypeScript"],
-      url: "",
-      repo: "",
-    },
-  ],
-  // TODO: Empty string when projects are not under maintenance
-  projectsMaintenanceNotice:
-    "Projects are under maintenance while I reorganise this section. Check back soon.",
+  // Set a message to cover the Projects section with a maintenance notice.
+  projectsMaintenanceNotice: "",
   skills: [
     {
       category: "Languages",

@@ -125,17 +125,6 @@ img {
   }
 }
 
-@keyframes linkNudge {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  50% {
-    transform: translate(2px, -2px);
-  }
-}
-
 @keyframes submitReadyPulse {
   0% {
     box-shadow: 0 0 0 0 rgba($color-accent, 0.35);

@@ -12,225 +12,142 @@
   z-index: 1;
 }
 
-.listWrap {
-  position: relative;
-}
-
-.listWrapMaintenance {
-  min-height: 14rem;
-}
-
-.listWrapMaintenance .list {
-  pointer-events: none;
-  user-select: none;
-  filter: blur(2px);
-  opacity: 0.45;
-}
-
-.maintenanceOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+.controls {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: $space-6;
-  background: rgba($color-bg, 0.55);
-  backdrop-filter: blur(6px);
-
-  @supports not (backdrop-filter: blur(6px)) {
-    background: rgba($color-bg, 0.92);
-  }
+  gap: $space-2;
+  margin-bottom: $space-4;
 }
 
-.maintenanceNotice {
-  max-width: 36ch;
-  padding: $space-6 $space-8;
+.action {
+  margin-right: auto;
+}
+
+.control {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
   background: $color-bg-elevated;
-  border: 1px solid $color-border-subtle;
-  text-align: center;
-}
-
-.maintenanceLabel {
-  @include mono-label;
-  margin-bottom: $space-3;
-}
-
-.maintenanceMessage {
-  font-family: $font-body;
-  font-size: $font-size-base;
-  line-height: $line-height-relaxed;
-  color: $color-text-muted;
-  margin-bottom: $space-5;
-}
-
-.githubIntro {
-  margin-bottom: $space-8;
-}
-
-.githubLink {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
   font-family: $font-mono;
-  font-size: $font-size-xs;
-  letter-spacing: $letter-spacing-wide;
-  text-transform: uppercase;
+  font-size: $font-size-base;
   color: $color-accent;
+  cursor: pointer;
   transition: color $transition-fast;
   @include focus-visible;
 
-  span {
-    font-size: $font-size-sm;
-    transition: transform $transition-fast;
+  &:disabled {
+    color: $color-text-faint;
+    opacity: 0.5;
+    cursor: default;
   }
 
   @media (hover: hover) {
-    &:hover {
+    &:hover:not(:disabled) {
       color: $color-accent-hover;
-
-      span {
-        transform: translate(2px, -2px);
-      }
     }
   }
 }
 
+.scroller {
+  // Room for focus outlines, which overflow would otherwise clip.
+  margin-inline: -$space-2;
+  padding: $space-2 $space-2 $space-5;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-padding-inline: $space-2;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: $color-text-faint transparent;
+  @include focus-visible;
+
+  @include reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+// Cards share these rows through subgrid, so names, descriptions and links line
+// up across cards.
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: $space-10;
-}
-
-.item {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: $space-6 $space-8;
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -$space-4;
-    background: rgba($color-accent, 0.04);
-    opacity: 0;
-    transition: opacity $transition-base;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  &[data-active="true"]::before {
-    opacity: 1;
-  }
+  grid-auto-flow: column;
+  grid-auto-columns: min(88%, 30rem);
+  grid-template-rows: repeat(5, auto);
+  gap: $space-2 $space-10;
+  list-style: none;
 }
 
-.index {
-  font-family: $font-mono;
-  font-size: $font-size-sm;
-  color: $color-text-faint;
-  padding-top: $space-1;
-}
-
-.content {
+.card,
+.endCard {
+  grid-row: 1 / -1;
   min-width: 0;
+  scroll-snap-align: start;
 }
 
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $space-4;
-  margin-bottom: $space-3;
+.card {
+  display: grid;
+  grid-template-rows: subgrid;
 }
 
 .name {
+  margin-top: $space-3;
   font-family: $font-display;
   font-size: $font-size-2xl;
   font-weight: 400;
+  line-height: $line-height-tight;
   letter-spacing: $letter-spacing-tight;
+  overflow-wrap: anywhere;
+
+  @include respond-to(sm) {
+    font-size: $font-size-3xl;
+  }
+}
+
+.description {
+  line-height: $line-height-normal;
+  color: $color-text-muted;
+}
+
+.tech {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
 }
 
 .links {
   display: flex;
   gap: $space-6;
+  margin-top: $space-1;
 }
 
 .link {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  letter-spacing: $letter-spacing-wide;
-  text-transform: uppercase;
+  font-size: $font-size-base;
   color: $color-accent;
-  transition: color $transition-fast;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness $transition-fast;
   @include focus-visible;
-
-  span {
-    font-size: $font-size-sm;
-    transition: transform $transition-fast;
-  }
 
   @media (hover: hover) {
     &:hover {
-      color: $color-accent-hover;
-
-      span {
-        transform: translate(2px, -2px);
-      }
-    }
-  }
-
-  @include reduced-motion {
-    span {
-      transition: none;
-      animation: none;
+      text-decoration-thickness: 2px;
     }
   }
 }
 
-.item[data-active="true"] .link span {
-  @include link-nudge;
+.message,
+.endCard {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: $space-5;
+  padding: $space-8;
+  background: $color-bg-elevated;
 }
 
-.item[data-active="true"] .link:hover span {
-  animation: none;
-  transform: translate(2px, -2px);
-}
-
-.description {
-  color: $color-text-muted;
-  line-height: $line-height-relaxed;
-  max-width: 60ch;
-  margin-bottom: $space-5;
-}
-
-.tech {
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-text-faint;
-}
-
-.tag {
-  display: inline;
-  opacity: 0;
-  transition: opacity $transition-base;
-
-  &:not(:last-child)::after {
-    content: " · ";
-    color: $color-text-faint;
-  }
-}
-
-.tech[data-revealed="true"] .tag {
-  opacity: 1;
-}
-
-@include reduced-motion {
-  .tag {
-    opacity: 1;
-    transition: none;
-  }
+.messageText {
+  max-width: 32ch;
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  line-height: $line-height-snug;
 }

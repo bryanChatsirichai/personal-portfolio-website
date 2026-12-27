@@ -1,0 +1,93 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.stage {
+  position: relative;
+  height: 20rem;
+  overflow: hidden;
+}
+
+// Fills the space other cards use for captions and controls.
+.still {
+  position: relative;
+  height: 100%;
+  min-height: 20rem;
+}
+
+// Captions share one cell, so the card keeps its height as they change. Hidden
+// ones stay available to screen readers.
+.captions {
+  display: grid;
+  margin-top: $space-4;
+  list-style: none;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  font-size: $font-size-base;
+  line-height: $line-height-snug;
+  color: $color-text;
+  opacity: 0;
+  transition: opacity $transition-base;
+
+  &[data-current="true"] {
+    opacity: 1;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  margin-top: $space-2;
+}
+
+// The visible bar is thin; the button around it is a comfortable target.
+.stepButton {
+  display: grid;
+  align-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  @include focus-visible;
+
+  &::before {
+    content: "";
+    height: 1px;
+    background: $color-text-muted;
+  }
+
+  &:hover::before {
+    height: 2px;
+  }
+
+  &[aria-current="step"]::before {
+    height: 4px;
+    background: $color-accent;
+  }
+}
+
+.playButton {
+  min-height: 2rem;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  cursor: pointer;
+  @include focus-visible;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  // Nothing plays by itself under reduced motion; the step buttons still work.
+  @include reduced-motion {
+    display: none;
+  }
+}

@@ -7,6 +7,7 @@ import { ProjectList } from "@/components/Projects/ProjectList";
 import { ScrollProgress } from "@/components/ScrollProgress/ScrollProgress";
 import { Skills } from "@/components/Skills/Skills";
 import { portfolio } from "@/data/portfolio";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   return (
@@ -27,7 +28,7 @@ export default function Home() {
         />
         <Employment items={portfolio.employment} />
         <ProjectList
-          items={portfolio.projects}
+          items={projects}
           maintenanceNotice={portfolio.projectsMaintenanceNotice}
           githubUrl={portfolio.contact.github}
         />

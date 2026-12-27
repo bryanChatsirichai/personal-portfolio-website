@@ -87,14 +87,6 @@
   }
 }
 
-@mixin link-nudge {
-  animation: linkNudge 3s ease-in-out infinite;
-
-  @include reduced-motion {
-    animation: none;
-  }
-}
-
 @mixin submit-ready-pulse {
   animation: submitReadyPulse 1.2s ease-out 1;
 

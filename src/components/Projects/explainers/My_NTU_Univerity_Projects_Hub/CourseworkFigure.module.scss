@@ -1,0 +1,39 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+.catalogue {
+  display: grid;
+  align-content: space-between;
+  height: 100%;
+  padding: $space-5 $space-4;
+  background: $color-bg-elevated;
+  font-size: $font-size-xs;
+  line-height: 1.8;
+
+  @include respond-to(sm) {
+    padding: $space-6 $space-5;
+    font-size: $font-size-base;
+    line-height: 1.6;
+  }
+}
+
+.year {
+  display: grid;
+  grid-template-columns: 3.75em 1fr;
+  gap: $space-2;
+
+  dt {
+    color: $color-accent;
+  }
+}
+
+.course {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.tools {
+  white-space: nowrap;
+  color: $color-text-muted;
+}

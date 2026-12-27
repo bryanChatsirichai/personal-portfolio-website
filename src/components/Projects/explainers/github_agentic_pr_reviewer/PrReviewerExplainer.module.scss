@@ -1,0 +1,135 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+// GitHub's light theme, where these reviews appear.
+$canvas: #ffffff;
+$subtle: #f6f8fa;
+$line: #d1d9e0;
+$ink: #1f2328;
+$ink-muted: #59636e;
+$added: #dafbe1;
+$removed: #ffebe9;
+$confirmed: #1a7f37;
+
+.pullRequest {
+  height: 100%;
+  background: $canvas;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: $ink;
+}
+
+.file {
+  padding: $space-2 $space-4;
+  border-bottom: 1px solid $line;
+  background: $subtle;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  font-weight: 500;
+}
+
+.diff {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  line-height: 1.75rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2rem 1rem 1fr;
+  transition: opacity $transition-slow;
+
+  code {
+    font: inherit;
+    white-space: pre;
+  }
+
+  &[data-sign="+"] {
+    background: $added;
+  }
+
+  &[data-sign="-"] {
+    background: $removed;
+  }
+}
+
+.lineNumber {
+  padding-right: $space-2;
+  text-align: right;
+  color: $ink-muted;
+}
+
+.finding {
+  margin: $space-2 $space-3;
+  border: 1px solid $line;
+  border-radius: 6px;
+  overflow: hidden;
+  transition:
+    opacity $transition-slow,
+    transform $transition-slow,
+    border-color $transition-slow;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.status {
+  display: grid;
+  padding: $space-1 $space-3;
+  border-bottom: 1px solid $line;
+  background: $subtle;
+  color: $ink-muted;
+
+  > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+}
+
+.confirmed {
+  font-weight: 600;
+  color: $confirmed;
+}
+
+.body {
+  padding: $space-2 $space-3;
+  line-height: 1.45;
+
+  p {
+    margin-top: $space-1;
+  }
+}
+
+.issue {
+  display: none;
+}
+
+[data-step="0"] {
+  .row[data-sign=""] {
+    opacity: 0.4;
+  }
+
+  .finding {
+    opacity: 0;
+    transform: translateY($space-3);
+  }
+}
+
+// Unposted findings exist only inside the run, so they look like a draft.
+[data-step="1"] .finding,
+[data-step="2"] .finding {
+  border-style: dashed;
+  border-color: $ink-muted;
+}
+
+[data-step="1"] .waiting,
+[data-step="2"] .confirmed,
+[data-step="3"] .posted {
+  opacity: 1;
+}
+
+[data-step="3"] .issue {
+  display: inline;
+}

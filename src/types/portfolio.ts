@@ -11,6 +11,7 @@ export interface ProjectItem {
   tech: string[];
   url?: string;
   repo?: string;
+  explainer: boolean;
 }
 
 export interface ContactInfo {
@@ -38,7 +39,6 @@ export interface Portfolio {
   portrait: string;
   portraitAlt: string;
   employment: EmploymentItem[];
-  projects: ProjectItem[];
   projectsMaintenanceNotice?: string;
   skills: SkillGroup[];
   contact: ContactInfo;

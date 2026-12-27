@@ -1,0 +1,150 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+// The extension's default Crimson theme and sizes, from its sidebar.module.scss.
+$accent: #ff0040;
+$strip: #111111;
+$panel: #1a1a1a;
+$border: #2a2a2a;
+$surface: #333333;
+$text-soft: #cccccc;
+$strip-width: 48px;
+
+.page {
+  height: 100%;
+  padding: $space-8 $space-6 $space-6 calc(#{$strip-width} + #{$space-6});
+  background: $color-bg-elevated;
+}
+
+.pageName {
+  font-family: $font-display;
+  font-size: $font-size-4xl;
+  line-height: $line-height-tight;
+}
+
+.pageText {
+  margin-top: $space-4;
+  line-height: $line-height-normal;
+  color: $color-text-muted;
+}
+
+.strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 4px;
+  width: $strip-width;
+  padding-top: $space-3;
+  background: $strip;
+}
+
+.pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  transition: background-color $transition-base;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -6px;
+    width: 3px;
+    height: 20px;
+    border-radius: 0 2px 2px 0;
+    background: $accent;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+}
+
+// Clipping instead of moving matches the extension, whose panel is uncovered
+// from the strip side while its contents stay still.
+.panel {
+  position: absolute;
+  inset: 0 auto 0 $strip-width;
+  width: min(62%, 17rem);
+  background: $panel;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: $text-soft;
+  clip-path: inset(0);
+  transition: clip-path $transition-slow;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.app {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.panelTitle {
+  padding: $space-3;
+  border-bottom: 1px solid $border;
+  background: $strip;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.chat {
+  display: grid;
+  justify-items: start;
+  gap: $space-2;
+  padding: $space-4 $space-3;
+
+  p {
+    padding: $space-2 $space-3;
+    border-radius: 1rem;
+    background: $surface;
+  }
+
+  [data-mine] {
+    justify-self: end;
+    background: $accent;
+    color: #ffffff;
+  }
+}
+
+.channel {
+  display: grid;
+  gap: $space-4;
+  padding: $space-4 $space-3;
+
+  p:first-child {
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  strong {
+    display: block;
+    color: #ffffff;
+  }
+}
+
+[data-step="0"] .panel {
+  clip-path: inset(0 100% 0 0);
+}
+
+[data-step="0"] .app[data-app="messenger"],
+[data-step="1"] .app[data-app="messenger"],
+[data-step="2"] .app[data-app="discord"] {
+  opacity: 1;
+}
+
+[data-step="1"] .pin[data-pin="messenger"],
+[data-step="2"] .pin[data-pin="discord"] {
+  background: $border;
+
+  &::before {
+    opacity: 1;
+  }
+}

@@ -1,98 +1,15 @@
-"use client";
-
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
-import { useInViewOnce } from "@/hooks/useInViewOnce";
 import type { ProjectItem } from "@/types/portfolio";
+import { ExternalLink } from "./ExternalLink";
+import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectList.module.scss";
-
-interface ProjectRowProps {
-  project: ProjectItem;
-  index: number;
-}
-
-function ProjectRow({ project, index }: ProjectRowProps) {
-  const { ref, inView, hasBeenInView } = useInViewOnce<HTMLLIElement>({
-    once: false,
-    rootMargin: "-25% 0px -25% 0px",
-    threshold: 0.4,
-  });
-  const liveUrl = project.url?.trim();
-  const repoUrl = project.repo?.trim();
-  const hasLinks = Boolean(liveUrl || repoUrl);
-
-  return (
-    <li ref={ref} className={styles.item} data-active={inView}>
-      <ScrollReveal variant="scaleIn" delay={index * 60}>
-        <div className={styles.index}>
-          {String(index + 1).padStart(2, "0")}
-        </div>
-      </ScrollReveal>
-      <div className={styles.content}>
-        <div className={styles.header}>
-          <h3 className={styles.name}>{project.name}</h3>
-          {hasLinks && (
-            <div className={styles.links}>
-              {liveUrl && (
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  Live
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {repoUrl && (
-                <a
-                  href={repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  Repo
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-        <p className={styles.description}>{project.description}</p>
-        <ul className={styles.tech} data-revealed={hasBeenInView}>
-          {project.tech.map((tag, tagIndex) => (
-            <li
-              key={tag}
-              className={styles.tag}
-              style={{ transitionDelay: `${tagIndex * 60 + 120}ms` }}
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
-  );
-}
+import { ProjectScroller } from "./ProjectScroller";
 
 interface ProjectListProps {
   items: ProjectItem[];
   maintenanceNotice?: string;
-  githubUrl?: string;
-}
-
-function GitHubLink({ href, className }: { href: string; className?: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
-      View my GitHub
-      <span aria-hidden="true">↗</span>
-    </a>
-  );
+  githubUrl: string;
 }
 
 export function ProjectList({
@@ -100,8 +17,44 @@ export function ProjectList({
   maintenanceNotice,
   githubUrl,
 }: ProjectListProps) {
-  const showMaintenanceNotice = Boolean(maintenanceNotice?.trim());
-  const github = githubUrl?.trim();
+  const notice = maintenanceNotice?.trim();
+  const allReposUrl = `${githubUrl}?tab=repositories`;
+
+  let content;
+  if (notice) {
+    content = (
+      <div className={styles.message} role="status">
+        <p className={styles.messageText}>{notice}</p>
+        <ExternalLink href={githubUrl}>View my GitHub</ExternalLink>
+      </div>
+    );
+  } else if (items.length === 0) {
+    content = (
+      <div className={styles.message}>
+        <p className={styles.messageText}>
+          No projects are pinned right now, but you can browse all my work on
+          GitHub.
+        </p>
+        <ExternalLink href={allReposUrl}>See my repositories</ExternalLink>
+      </div>
+    );
+  } else {
+    content = (
+      <ProjectScroller
+        action={<ExternalLink href={githubUrl}>View my GitHub</ExternalLink>}
+      >
+        {items.map((project) => (
+          <ProjectCard key={project.name} project={project} />
+        ))}
+        <li className={styles.endCard}>
+          <p className={styles.messageText}>
+            There’s more on my GitHub.
+          </p>
+          <ExternalLink href={allReposUrl}>See more repositories</ExternalLink>
+        </li>
+      </ProjectScroller>
+    );
+  }
 
   return (
     <section
@@ -118,43 +71,7 @@ export function ProjectList({
             watermark="03"
           />
         </ScrollReveal>
-
-        {github && !showMaintenanceNotice && (
-          <ScrollReveal delay={60} className={styles.githubIntro}>
-            <GitHubLink href={github} className={styles.githubLink} />
-          </ScrollReveal>
-        )}
-
-        <div
-          className={`${styles.listWrap} ${
-            showMaintenanceNotice ? styles.listWrapMaintenance : ""
-          }`}
-        >
-          <ul
-            className={styles.list}
-            aria-hidden={showMaintenanceNotice || undefined}
-          >
-            {items.map((project, index) => (
-              <ProjectRow key={project.name} project={project} index={index} />
-            ))}
-          </ul>
-
-          {showMaintenanceNotice && (
-            <div
-              className={styles.maintenanceOverlay}
-              role="status"
-              aria-live="polite"
-            >
-              <div className={styles.maintenanceNotice}>
-                <p className={styles.maintenanceLabel}>Notice</p>
-                <p className={styles.maintenanceMessage}>{maintenanceNotice}</p>
-                {github && (
-                  <GitHubLink href={github} className={styles.githubLink} />
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+        {content}
       </div>
     </section>
   );

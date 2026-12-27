@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# README copies downloaded by npm run projects:sync
+/.cache/
+
+# Local planning notes from the Superpowers plugin
+/docs/superpowers/

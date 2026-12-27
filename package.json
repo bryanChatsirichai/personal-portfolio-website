@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=20.9.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test scripts/sync-projects.test.mjs",
+    "projects:sync": "node --env-file=.env.local scripts/sync-projects.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -19,7 +21,7 @@
     "sass": "^1.102.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

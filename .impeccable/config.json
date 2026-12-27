@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/Projects/explainers/Mcp_Browser_Automation/BrowserAutomationExplainer.module.scss"
+        ],
+        "createdAt": "2026-12-27T02:50:39.725Z",
+        "reason": "Claude decided: depicts Chrome's coloured line under grouped tabs; only the top corners are rounded, so the bottom border meets square corners"
+      }
+    ]
+  }
+}

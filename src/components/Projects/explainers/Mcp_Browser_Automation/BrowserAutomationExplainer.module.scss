@@ -1,0 +1,115 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+// Chrome's light tab strip and its orange tab-group colour, which the extension
+// uses for the agent's tabs. The log takes its blue from the extension's icon.
+$tab-strip: #dee3ea;
+$tab: #ffffff;
+$tab-ink: #1f1f1f;
+$group: #fa903e;
+$log: #1c2f8a;
+$log-soft: #c9d3ff;
+
+.browser {
+  height: 11.5rem;
+  background: $tab;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: $tab-ink;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  height: 2.75rem;
+  padding: $space-2 $space-3 0;
+  background: $tab-strip;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.ownTab {
+  padding: $space-1 $space-2;
+  transition: opacity $transition-base;
+}
+
+.group {
+  padding: 2px $space-2;
+  border-radius: 6px;
+  background: $group;
+  font-weight: 600;
+}
+
+.agentTab {
+  align-self: stretch;
+  display: grid;
+  align-items: center;
+  padding-inline: $space-3;
+  border-bottom: 3px solid $group;
+  border-radius: 8px 8px 0 0;
+  background: $tab;
+}
+
+.page {
+  padding: $space-5 $space-5 0;
+  line-height: 1.6;
+}
+
+.pageTitle {
+  margin-bottom: $space-2;
+  font-size: $font-size-2xl;
+  font-weight: 600;
+  line-height: $line-height-tight;
+}
+
+.pageText {
+  background: linear-gradient(rgba($group, 0.35), rgba($group, 0.35)) no-repeat
+    left / 0 100%;
+  transition: background-size 700ms ease;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.log {
+  display: grid;
+  height: 8.5rem;
+  padding: $space-4 $space-5;
+  background: $log;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.call {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity $transition-base;
+}
+
+.detail {
+  color: $log-soft;
+}
+
+.refusal,
+.fence {
+  color: $group;
+}
+
+[data-step="0"] .call:nth-child(1),
+[data-step="1"] .call:nth-child(2),
+[data-step="2"] .call:nth-child(3) {
+  opacity: 1;
+}
+
+[data-step="1"] .ownTab {
+  outline: 2px dashed $tab-ink;
+  border-radius: 6px;
+}
+
+[data-step="2"] .pageText {
+  background-size: 100% 100%;
+}

@@ -188,9 +188,15 @@ Navigation config (shared): [`src/constants/navigation.ts`](src/constants/naviga
 |---------|-----------|
 | Surface | Elevated + subtle accent wash |
 | Heading | Watermark `"04"` |
-| Rows | Active row accent wash while centered in viewport; index scale-in; Live/Repo arrow nudge when active; tech tags cascade once revealed |
+| Layout | Borderless cards in a sideways scroller with snap points and previous/next buttons; subgrid lines rows up across cards |
+| Cards | Lead with the visual, then name, summary, languages and links. No numbering, all-caps labels or link arrows |
+| Last card | Points to the full GitHub repository list |
+| No pinned repos | A single message linking to the GitHub repository list |
+| Explainer | Optional per-repo visual showing the project's real output in that project's own colours, the one exception to the palette rules above. Plays once while the card is active, then rests; visitors can pick a step or replay. Rests on its last step under reduced motion |
 
-**Files:** `src/components/Projects/ProjectList.tsx` (client component with `useInViewOnce`)
+**Files:** `src/components/Projects/ProjectList.tsx`, `ProjectScroller.tsx` and `ProjectCard.tsx` (client components), `explainers/`
+
+Cards come from the pinned GitHub repos, except this website's own repo, which the sync script always skips. Run `/refresh-projects` in Claude Code to update them; nothing syncs on the deployed site.
 
 ### Contact (`#contact`)
 
@@ -242,12 +248,11 @@ No Framer Motion, Lottie, or GSAP. All motion is CSS + small React hooks.
 ### Animation mixins (`_mixins.scss`)
 
 - `pulse-soft` — location dot, timeline markers
-- `link-nudge` — project external link arrows when row active
 - `submit-ready-pulse` — contact submit button one-shot
 
 ### Global keyframes (`globals.scss`)
 
-`pulseSoft`, `linkNudge`, `submitReadyPulse`, `nameReveal`, `markerPulse`
+`pulseSoft`, `submitReadyPulse`, `nameReveal`, `markerPulse`
 
 ### Reduced motion
 
@@ -263,7 +268,7 @@ Always wrap looping/triggered animations:
 
 ### Sticky reveal rule (critical)
 
-Timeline items, project tech tags, and similar entrance states use **`hasBeenInView` or a only-grow Set** — never toggle visibility off when scrolling away. Live indicators (active row wash, marker pulse, link nudge) may follow scroll; one-time reveals must persist.
+Timeline items and similar entrance states use **`hasBeenInView` or a only-grow Set** — never toggle visibility off when scrolling away. Live indicators (marker pulse) may follow scroll; one-time reveals must persist.
 
 ---
 
@@ -328,7 +333,7 @@ src/
     ├── Timeline/           # Shared by Experience + Employment (client)
     ├── Experience/
     ├── Employment/
-    ├── Projects/ProjectList.tsx  # Client — active row logic
+    ├── Projects/           # ProjectList (server), scroller and cards (client)
     ├── Contact/            # Client — form + copy email
     ├── ScrollProgress/     # Fixed left progress bar
     └── Footer/             # Copyright + MobileSectionNav
@@ -372,10 +377,14 @@ Portfolio {
   name, title, bio, location, portrait, portraitAlt
   experiences[]   // period, title, description, highlights[]
   employment[]  // period, company, role, summary
-  projects[]    // name, description, tech[], url, repo
   contact       // email, github, linkedin
 }
 ```
+
+Projects are separate, merged in [`src/data/projects.ts`](src/data/projects.ts):
+
+- `projects.generated.json`: repo facts from GitHub, written by `npm run projects:sync`. Do not edit by hand.
+- `project-notes.json`: summary, README hash and explainer flag per repo, written by `/refresh-projects`.
 
 Section heading labels hardcode index numbers (`"02 — Experience"`) — keep in sync with `NAV_ITEMS` order if sections are reordered.
 
@@ -383,12 +392,12 @@ Section heading labels hardcode index numbers (`"02 — Experience"`) — keep i
 
 ## Known Constraints & Gotchas
 
-1. **Node >= 20.9.0** required for Next.js 16 builds.
+1. **Node 24** is required (`engines` in `package.json`, which Vercel also follows).
 2. **Mobile menu must use portal** — nesting overlay inside header caused page content to stack above it.
 3. **`body > * { z-index: 1 }`** in globals affects all direct body children including portaled menu — menu relies on explicit higher z-index class.
 4. **`useInViewOnce` with `once: false`** — use `hasBeenInView` for sticky state, `inView` for transient active indicators.
 5. **CSS Modules** — global selectors need `:global()` (e.g. `:global(body.menu-open)` in MobileSectionNav).
-6. **No tests** in project currently — verify with `npm run build` and manual mobile/desktop check.
+6. **Tests cover only the sync script** (`npm test`) — verify UI with `npm run build` and manual mobile/desktop check.
 
 ---
 
@@ -402,7 +411,7 @@ When changing design:
 - [ ] Test floating dock + menu interaction
 - [ ] Test `prefers-reduced-motion: reduce` in DevTools
 - [ ] Verify sticky reveals don't reset on scroll-away
-- [ ] Run `npm run build` with Node 20+
+- [ ] Run `npm run build` with Node 24
 - [ ] Keep `NAV_ITEMS`, section `id`s, and heading labels in sync
 
 ---
@@ -418,4 +427,3 @@ When changing design:
 | Page composition | `src/app/page.tsx` |
 | Content | `src/data/portfolio.ts` |
 | Nav config | `src/constants/navigation.ts` |
-| Agent rules (Next.js) | `AGENTS.md` |
