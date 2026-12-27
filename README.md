@@ -73,6 +73,6 @@ Good to know:
 **The local site looks out of date or keeps refreshing.** Stop the server with
 Ctrl+C, delete the `.next` folder, then run `npm run dev` again.
 
-**The build fails with `next/font/google queries have exactly one entry`.** This
-is an occasional [Next.js bug](https://github.com/vercel/next.js/issues/99114),
-fixed in 16.4.3. Run the build again, or upgrade Next.js.
+**The build fails with `next/font/google queries have exactly one entry`.** The
+installed Next.js is older than 16.4.3, which fixed
+[this bug](https://github.com/vercel/next.js/issues/99114). Run `npm install`.

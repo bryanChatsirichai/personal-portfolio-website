@@ -153,9 +153,7 @@ Leave notes and visuals for unpinned repos in place.
 
 ## 6. Look at it, then improve it
 
-Run `npm test`, `npm run lint` and `npm run build`. If the build fails with
-`next/font/google queries have exactly one entry`, that is a known Next.js bug;
-run it again.
+Run `npm test`, `npm run lint` and `npm run build`.
 
 Run `git status --short` again and compare it with the one you saved. The only new
 or changed paths should be the listed repos' folders in `explainers/` and
